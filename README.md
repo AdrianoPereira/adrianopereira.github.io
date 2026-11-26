@@ -1,2 +1,61 @@
-# Adriano's Personal page
-[http://adrianopereira.github.io](http://adrianopereira.github.io)
+# adrianopereira.github.io
+
+Página acadêmica e profissional de Adriano P. Almeida, em português e inglês.
+No ar em <https://adrianopereira.github.io>.
+
+Feita com [Astro](https://astro.build): HTML estático, sem framework no navegador.
+
+## Rodando localmente
+
+Requer Node.js 22 ou mais recente.
+
+```bash
+npm install
+npm run dev       # http://localhost:4321, com recarga automática
+npm run check     # verificação de tipos
+npm run build     # gera o site em dist/
+npm run preview   # serve o build final
+```
+
+## Onde fica cada coisa
+
+| O quê                                   | Arquivo                          |
+| --------------------------------------- | -------------------------------- |
+| Nome, bio, links, "Agora", texto Sobre  | `src/data/profile.ts`            |
+| Temas, projetos, revisão de periódicos  | `src/data/research.ts`           |
+| Publicações                             | `src/data/publications.ts`       |
+| Formação e atuação profissional         | `src/data/path.ts`               |
+| Cursos de extensão e minicursos         | `src/data/workshops.ts`          |
+| Disciplinas (uma página para cada)      | `src/content/teaching/`          |
+| Rótulos da interface (menu, botões)     | `src/i18n/index.ts`              |
+| Cores, tipografia e layout              | `src/styles/global.css`          |
+
+Todo texto tem as duas versões lado a lado, no formato `{ pt: '...', en: '...' }`.
+Títulos de publicações ficam no idioma original.
+
+## Adicionando uma disciplina
+
+1. Copie `src/content/teaching/pt/exemplo-disciplina.md` para um novo arquivo na mesma pasta.
+   O nome do arquivo vira o endereço: `banco-de-dados.md` → `/ensino/banco-de-dados/`.
+2. Preencha o cabeçalho (título, resumo, semestre, tópicos, links) e escreva o restante em
+   Markdown: ementa, avaliação, cronograma, materiais.
+3. Remova a linha `draft: true` quando quiser publicar. Rascunhos só aparecem em `npm run dev`.
+4. Opcional: crie `src/content/teaching/en/<mesmo-nome>.md` com a versão em inglês.
+   Sem ela, a página em inglês mostra o texto em português com um aviso.
+
+As disciplinas aparecem na seção Ensino ordenadas pelo campo `term` (semestre), da mais
+recente para a mais antiga.
+
+## Adicionando uma publicação
+
+Acrescente um item em `src/data/publications.ts`. Se informar `url` (por exemplo, o DOI),
+o título vira link. Os contadores dos filtros se atualizam sozinhos.
+
+## Publicação
+
+O deploy é automático: todo push na `master` dispara `.github/workflows/deploy.yml`, que
+verifica os tipos, gera o site e publica no GitHub Pages. Pull requests passam pelo
+`.github/workflows/ci.yml`, que faz as mesmas verificações sem publicar.
+
+Configuração necessária uma única vez no GitHub:
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.

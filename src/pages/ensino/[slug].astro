@@ -1,0 +1,14 @@
+---
+import CoursePage from '../../components/CoursePage.astro';
+import { getCourses, type Course } from '../../data/courses';
+
+export async function getStaticPaths() {
+  return (await getCourses('pt')).map((course) => ({ params: { slug: course.slug }, props: { course } }));
+}
+
+interface Props {
+  course: Course;
+}
+---
+
+<CoursePage lang="pt" course={Astro.props.course} />

@@ -1,0 +1,27 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/**
+ * Disciplinas. Um arquivo Markdown por disciplina e por idioma:
+ *   src/content/teaching/pt/<slug>.md   (obrigatório)
+ *   src/content/teaching/en/<slug>.md   (opcional; sem ele, a página em inglês mostra o texto em português)
+ * Arquivos que começam com "_" são ignorados.
+ */
+const teaching = defineCollection({
+  loader: glob({ pattern: '{pt,en}/[^_]*.md', base: './src/content/teaching' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    institution: z.string(),
+    program: z.string().optional(), // curso(s) em que a disciplina é oferecida
+    term: z.string(), // ex.: "2026.2"
+    code: z.string().optional(), // código da disciplina
+    order: z.number().default(0), // desempate dentro do mesmo semestre (maior primeiro)
+    draft: z.boolean().default(false), // rascunhos só aparecem em `npm run dev`
+    topics: z.array(z.string()).default([]),
+    links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+  }),
+});
+
+export const collections = { teaching };

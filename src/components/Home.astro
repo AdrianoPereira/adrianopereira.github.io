@@ -1,0 +1,322 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Radar from './Radar.astro';
+import Section from './Section.astro';
+import photo from '../assets/profile.jpg';
+
+import { htmlLang, paths, t, ui, type Lang } from '../i18n';
+import { profile, now, about } from '../data/profile';
+import { interests, projects, reviewing } from '../data/research';
+import { publications, ME, type PubType } from '../data/publications';
+import { education, experience } from '../data/path';
+import { workshops } from '../data/workshops';
+import { getCourses } from '../data/courses';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const courses = await getCourses(lang);
+
+const titles = {
+  about: { pt: 'Da Amazônia ao radar', en: 'From the Amazon to the radar' },
+  research: { pt: 'A próxima hora de uma tempestade', en: 'The next hour of a storm' },
+  publications: { pt: 'O que já foi para o papel', en: 'What has made it to print' },
+  teaching: { pt: 'Em sala de aula', en: 'In the classroom' },
+  path: { pt: 'Como cheguei até aqui', en: 'How I got here' },
+  contact: { pt: 'Vamos conversar', en: 'Get in touch' },
+};
+
+const researchLead = {
+  pt: 'Tempestades severas mudam em minutos. Meu trabalho é fazer com que modelos de aprendizado profundo acompanhem esse ritmo: prever chuva e descargas elétricas nas próximas horas, a partir de dados de radar e de outras fontes, e medir com honestidade o quanto essas previsões se sustentam fora do laboratório.',
+  en: 'Severe storms change in minutes. My work is getting deep learning models to keep that pace: forecasting rain and lightning for the next few hours from radar and other data sources, and measuring honestly how well those forecasts hold up outside the lab.',
+};
+
+const teachingLead = {
+  pt: 'Sou professor da Faculdade de Computação e Informática da Universidade Presbiteriana Mackenzie, no campus Alphaville, onde leciono nos cursos de Ciência da Computação, Sistemas de Informação e Análise e Desenvolvimento de Sistemas. Antes disso, dei aula onde havia gente querendo aprender a programar: monitorias, cursos de extensão e treinos para maratonas de programação.',
+  en: 'I am an assistant professor at the School of Computing and Informatics of Mackenzie Presbyterian University, Alphaville campus, teaching in the Computer Science, Information Systems, and Systems Analysis and Development programs. Before that, I taught wherever people wanted to learn to code: tutoring, short courses, and programming contest training.',
+};
+
+const contactLead = {
+  pt: 'Para falar de pesquisa, colaborações ou das disciplinas, o e-mail é o caminho mais curto.',
+  en: 'For research, collaborations, or anything about my courses, email is the shortest path.',
+};
+
+// Publicações agrupadas por ano, do mais recente para o mais antigo.
+const types: PubType[] = ['journal', 'chapter', 'conference', 'abstract'];
+const count = (type: PubType) => publications.filter((p) => p.type === type).length;
+const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+const workKind = { thesis: ui.path.thesis, dissertation: ui.path.dissertation, capstone: ui.path.capstone };
+---
+
+<Base lang={lang} alternates={paths.home}>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>
+          {profile.fullName}
+          <small>{profile.role[lang]}</small>
+        </h1>
+        <p class="headline">
+          {profile.headline[lang].map((line) => <span>{line}</span>)}
+        </p>
+        <p class="intro">{profile.intro[lang]}</p>
+        <ul class="links">
+          <li><a href={`mailto:${profile.email}`}>{ui.contact.email[lang]}</a></li>
+          {profile.links.map((link) => (
+            <li>
+              <a href={link.url} rel="me noopener">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Radar lang={lang} />
+    </div>
+  </section>
+
+  <section class="now" aria-label={ui.now[lang]}>
+    <div class="wrap">
+      <h2 class="sr-only">{ui.now[lang]}</h2>
+      <ul>
+        {now.map((item) => (
+          <li>
+            <p class="mono">
+              <b>{ui.now[lang]}</b>
+              {item.since && ` · ${ui.since[lang]} ${item.since}`}
+            </p>
+            <h3>{item.where[lang]}</h3>
+            <p class="role">{item.role[lang]}</p>
+            <p class="text">{item.text[lang]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Section id="about" number="01" label={ui.nav.about[lang]} title={titles.about[lang]}>
+    <div class="about">
+      <div class="prose">
+        {about.paragraphs.map((p) => <p>{p[lang]}</p>)}
+      </div>
+      <aside>
+        <figure class="snapshot">
+          <Image src={photo} alt={about.photoAlt[lang]} width={480} height={480} quality={80} />
+          <figcaption>{about.photoCaption[lang]}</figcaption>
+        </figure>
+        <p class="aside-note">{about.aside[lang]}</p>
+      </aside>
+    </div>
+  </Section>
+
+  <Section id="research" number="02" label={ui.nav.research[lang]} title={titles.research[lang]}>
+    <p class="teaching-lead">{researchLead[lang]}</p>
+
+    <h3 class="sub">{ui.research.interests[lang]}</h3>
+    <ul class="chips">
+      {interests.map((item) => <li>{item[lang]}</li>)}
+    </ul>
+
+    <h3 class="sub">{ui.research.projects[lang]}</h3>
+    <ul class="projects">
+      {projects.map((project) => (
+        <li>
+          <div>
+            <p class="mono">{project.period}</p>
+            <span class:list={['tag', { on: project.ongoing }]}>
+              {project.ongoing ? ui.research.ongoing[lang] : ui.research.finished[lang]}
+            </span>
+          </div>
+          <div>
+            <h4>{project.title[lang]}</h4>
+            <p>{project.summary[lang]}</p>
+            <p class="meta mono">
+              {ui.research.lead[lang]}: {project.lead}
+              {project.funding && ` · ${ui.research.funding[lang]}: ${project.funding}`}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="sub">{ui.research.reviewer[lang]}</h3>
+    <ul class="reviewing">
+      {reviewing.map((item) => (
+        <li>
+          <i>{item.journal}</i>
+          <span class="mono">{ui.since[lang]} {item.since}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="publications" number="03" label={ui.nav.publications[lang]} title={titles.publications[lang]}>
+    <div class="filters" role="group" aria-label={ui.pubs.filter[lang]} hidden>
+      <button type="button" data-filter="all" aria-pressed="true">
+        {ui.pubs.all[lang]}<sup>{publications.length}</sup>
+      </button>
+      {types.map((type) => (
+        <button type="button" data-filter={type} aria-pressed="false">
+          {ui.pubs[type][lang]}<sup>{count(type)}</sup>
+        </button>
+      ))}
+    </div>
+
+    {years.map((year) => (
+      <div class="year">
+        <h3>{year}</h3>
+        <ol>
+          {publications
+            .filter((p) => p.year === year)
+            .map((pub) => (
+              <li class="pub" data-type={pub.type}>
+                <h4 lang={(pub.lang ?? 'en') === lang ? undefined : htmlLang[pub.lang ?? 'en']}>
+                  {pub.url ? <a href={pub.url}>{pub.title}</a> : pub.title}
+                </h4>
+                <p class="authors">
+                  {pub.authors.map((author, i) => (
+                    <>
+                      {author === ME ? <b>{author}</b> : author}
+                      {i < pub.authors.length - 1 && '; '}
+                    </>
+                  ))}
+                </p>
+                <p class="venue">
+                  <span class="tag">{ui.pubs[pub.type][lang]}</span>
+                  <i>{pub.venue}</i>
+                  {pub.details && `, ${pub.details}`}
+                </p>
+              </li>
+            ))}
+        </ol>
+      </div>
+    ))}
+
+    <p class="more">
+      {ui.pubs.full[lang]}{' '}
+      <a href={profile.links[0].url}>Lattes</a>{' '}
+      {ui.pubs.and[lang]}{' '}
+      <a href={profile.links[1].url}>ORCID</a>.
+    </p>
+  </Section>
+
+  <Section id="teaching" number="04" label={ui.nav.teaching[lang]} title={titles.teaching[lang]}>
+    <p class="teaching-lead">{teachingLead[lang]}</p>
+
+    {courses.length > 0 && (
+      <>
+        <h3 class="sub">{ui.teaching.current[lang]}</h3>
+        <ul class="courses">
+          {courses.map(({ slug, entry }) => (
+            <li>
+              <article class="course">
+                <p class="mono">
+                  <span>{entry.data.term}{entry.data.code && ` · ${entry.data.code}`}</span>
+                  {entry.data.draft && <span class="tag on">{ui.teaching.draft[lang]}</span>}
+                </p>
+                <h4>
+                  <a href={paths.course[lang](slug)}>{entry.data.title}</a>
+                </h4>
+                <p>{entry.data.summary}</p>
+                <span class="go" aria-hidden="true">{ui.teaching.material[lang]} →</span>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    <h3 class="sub">{ui.teaching.past[lang]}</h3>
+    <ul class="rows">
+      {workshops.map((item) => (
+        <li>
+          <span class="mono">{item.years}</span>
+          <div>
+            {item.title[lang]}
+            {item.with && <small>{ui.teaching.with[lang]} {item.with.join(', ')}</small>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="path" number="05" label={ui.nav.path[lang]} title={titles.path[lang]}>
+    <div class="path">
+      <div>
+        <h3 class="sub">{ui.path.education[lang]}</h3>
+        <ul class="rows">
+          {education.map((item) => (
+            <li>
+              <span class="mono">{item.period}</span>
+              <div>
+                <strong>{item.degree[lang]}</strong>
+                <small>{item.institution[lang]} · {item.place}</small>
+                <p class="work">
+                  <i>{workKind[item.workKind][lang]}:</i>{' '}
+                  <span lang={item.workLang === lang ? undefined : htmlLang[item.workLang]}>{item.work}</span>
+                </p>
+                <small>
+                  {ui.path.advisor[lang]}: {item.advisor}
+                  {item.scholarship && ` · ${ui.path.scholarship[lang]}: ${item.scholarship}`}
+                </small>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">{ui.path.experience[lang]}</h3>
+        <ul class="rows">
+          {experience.map((job) => (
+            <li>
+              <span class="mono">{job.period}{job.current && ui.present[lang]}</span>
+              <div>
+                <strong>{job.role[lang]}</strong>
+                <small>{t(job.org, lang)}</small>
+                {job.note && <small>{job.note[lang]}</small>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contact" number="06" label={ui.nav.contact[lang]} title={titles.contact[lang]}>
+    <p class="teaching-lead">{contactLead[lang]}</p>
+    <p style="margin-top:1.75rem">
+      <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+    </p>
+    <ul class="links">
+      {profile.links.map((link) => (
+        <li>
+          <a href={link.url} rel="me noopener">{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <script>
+    // Filtro de publicações. Sem JavaScript, a lista completa continua visível.
+    const bar = document.querySelector<HTMLElement>('.filters');
+    if (bar) {
+      bar.hidden = false;
+      const buttons = bar.querySelectorAll<HTMLButtonElement>('button');
+      bar.addEventListener('click', (event) => {
+        const button = (event.target as HTMLElement).closest('button');
+        if (!button) return;
+        const filter = button.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        document.querySelectorAll<HTMLElement>('.year').forEach((year) => {
+          let visible = 0;
+          year.querySelectorAll<HTMLElement>('.pub').forEach((pub) => {
+            pub.hidden = filter !== 'all' && pub.dataset.type !== filter;
+            if (!pub.hidden) visible++;
+          });
+          year.hidden = visible === 0;
+        });
+      });
+    }
+  </script>
+</Base>

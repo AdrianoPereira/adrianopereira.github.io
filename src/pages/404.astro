@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { paths, ui } from '../i18n';
+---
+
+<Base lang="pt" title={ui.notFound.title.pt} alternates={paths.home} noindex>
+  <section class="lost">
+    <div class="wrap">
+      <p class="mono muted">404 · 0 dBZ</p>
+      <h1>{ui.notFound.title.pt}</h1>
+      <p>{ui.notFound.body.pt} <a href={paths.home.pt}>{ui.notFound.home.pt}</a>.</p>
+      <p lang="en" class="muted">
+        {ui.notFound.body.en} <a href={paths.home.en}>{ui.notFound.home.en}</a>.
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,174 @@
+---
+/**
+ * Radar do topo: um campo de "chuva" sintético em tela de radar (PPI),
+ * com marcas "+" onde cairiam descargas nuvem-solo. O laço de 0 a 60 min
+ * imita uma previsão imediata (nowcasting). É ruído procedural, sem dados reais.
+ */
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ticks = [10, 20, 30, 35, 40, 45, 50, 60];
+---
+
+<figure class="radar">
+  <div class="radar-scope">
+    <canvas role="img" aria-label={ui.radar.label[lang]} width="640" height="640"></canvas>
+  </div>
+  <div class="radar-readout">
+    <span aria-hidden="true">{ui.radar.lead[lang]} <b data-radar="lead">T+00 min</b></span>
+    <span aria-hidden="true">max <b data-radar="max">-- dBZ</b></span>
+    <span aria-hidden="true">CG <b data-radar="cg">--</b></span>
+    <button class="radar-toggle" type="button" aria-label={ui.radar.pause[lang]} aria-pressed="false" hidden>❚❚</button>
+  </div>
+  <div class="colorbar" aria-hidden="true">
+    {ticks.map((_, i) => <i style={`background:var(--dbz-${i + 1})`} />)}
+    {ticks.map((v, i) => <span>{v}{i === ticks.length - 1 ? ' dBZ' : ''}</span>)}
+  </div>
+  <figcaption>CG = {ui.radar.strikes[lang]}. {ui.radar.caption[lang]}</figcaption>
+</figure>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.radar canvas');
+  const ctx = canvas?.getContext('2d');
+
+  if (canvas && ctx) {
+    const N = 60; // células ao longo do diâmetro
+    const FRAMES = 7; // T+00 ... T+60, de 10 em 10 min
+    const THRESHOLDS = [10, 20, 30, 35, 40, 45, 50, 60];
+    const css = getComputedStyle(document.documentElement);
+    const colors = THRESHOLDS.map((_, i) => css.getPropertyValue(`--dbz-${i + 1}`).trim());
+
+    // Um temporal diferente por dia.
+    const seed = Math.floor(Date.now() / 86_400_000);
+
+    const hash = (x: number, y: number, z: number) => {
+      let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 2147483647) ^ Math.imul(seed, 144665);
+      h = Math.imul(h ^ (h >>> 13), 1274126177);
+      return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+    };
+    const smooth = (t: number) => t * t * (3 - 2 * t);
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+    const noise = (x: number, y: number, z: number) => {
+      const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+      const u = smooth(x - xi), v = smooth(y - yi), w = smooth(z - zi);
+      const plane = (k: number) =>
+        lerp(
+          lerp(hash(xi, yi, k), hash(xi + 1, yi, k), u),
+          lerp(hash(xi, yi + 1, k), hash(xi + 1, yi + 1, k), u),
+          v,
+        );
+      return lerp(plane(zi), plane(zi + 1), w);
+    };
+
+    /** Refletividade (dBZ) da célula (i, j) no quadro k. As células andam para nordeste. */
+    const dbz = (i: number, j: number, k: number) => {
+      const x = i / 11 - k * 0.16;
+      const y = j / 11 + k * 0.1;
+      const z = k * 0.22;
+      const v = 0.62 * noise(x, y, z) + 0.27 * noise(x * 2.3, y * 2.3, z + 9) + 0.11 * noise(x * 5.1, y * 5.1, z + 17);
+      return Math.max(0, (v - 0.47) * 215);
+    };
+
+    const lead = document.querySelector('[data-radar="lead"]');
+    const max = document.querySelector('[data-radar="max"]');
+    const cg = document.querySelector('[data-radar="cg"]');
+
+    const draw = (k: number) => {
+      const size = canvas.width;
+      const cell = size / N;
+      const gap = Math.max(1, cell * 0.12);
+      const r = N / 2;
+
+      ctx.clearRect(0, 0, size, size);
+      const strikes: [number, number][] = [];
+      let peak = 0;
+
+      for (let j = 0; j < N; j++) {
+        for (let i = 0; i < N; i++) {
+          if (Math.hypot(i + 0.5 - r, j + 0.5 - r) > r - 0.5) continue;
+          const value = dbz(i, j, k);
+          if (value < THRESHOLDS[0]) continue;
+          peak = Math.max(peak, value);
+          let bin = 0;
+          while (bin < THRESHOLDS.length - 1 && value >= THRESHOLDS[bin + 1]) bin++;
+          ctx.fillStyle = colors[bin];
+          ctx.fillRect(i * cell + gap / 2, j * cell + gap / 2, cell - gap, cell - gap);
+          if (value >= 45 && hash(i * 7 + 1, j * 13 + 5, k + 31) < 0.11) strikes.push([i, j]);
+        }
+      }
+
+      // Anéis de distância e eixos.
+      ctx.strokeStyle = 'rgba(232, 228, 216, 0.2)';
+      ctx.lineWidth = Math.max(1, size / 640);
+      for (const f of [1 / 3, 2 / 3]) {
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, (size / 2) * f, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(size / 2, 0);
+      ctx.lineTo(size / 2, size);
+      ctx.moveTo(0, size / 2);
+      ctx.lineTo(size, size / 2);
+      ctx.stroke();
+
+      // Descargas: o "+" dos mapas de detecção de raios.
+      ctx.strokeStyle = '#fffbe6';
+      ctx.lineWidth = Math.max(1.5, cell * 0.22);
+      for (const [i, j] of strikes) {
+        const cx = (i + 0.5) * cell, cy = (j + 0.5) * cell, a = cell * 0.85;
+        ctx.beginPath();
+        ctx.moveTo(cx - a, cy);
+        ctx.lineTo(cx + a, cy);
+        ctx.moveTo(cx, cy - a);
+        ctx.lineTo(cx, cy + a);
+        ctx.stroke();
+      }
+
+      if (lead) lead.textContent = `T+${String(k * 10).padStart(2, '0')} min`;
+      if (max) max.textContent = `${Math.min(65, Math.round(peak))} dBZ`;
+      if (cg) cg.textContent = String(strikes.length).padStart(2, '0');
+    };
+
+    let frame = 0;
+    const fit = () => {
+      const px = Math.round(canvas.clientWidth * Math.min(2, window.devicePixelRatio || 1));
+      if (px > 0 && px !== canvas.width) {
+        canvas.width = px;
+        canvas.height = px;
+      }
+      draw(frame);
+    };
+    fit();
+    new ResizeObserver(fit).observe(canvas);
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let hold = 0;
+    let paused = false;
+    const toggle = document.querySelector<HTMLButtonElement>('.radar-toggle');
+    if (toggle && !still.matches) {
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        paused = !paused;
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.textContent = paused ? '▶' : '❚❚';
+      });
+    }
+    setInterval(() => {
+      if (paused || still.matches || document.hidden) return;
+      // Segura o último quadro por um instante antes de recomeçar o laço.
+      if (frame === FRAMES - 1 && hold < 2) {
+        hold++;
+        return;
+      }
+      hold = 0;
+      frame = (frame + 1) % FRAMES;
+      draw(frame);
+    }, 1000);
+  }
+</script>

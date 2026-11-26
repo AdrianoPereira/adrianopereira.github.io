@@ -1,21 +1,26 @@
 {
-  "name": "particle",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "adrianopereira.github.io",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Página acadêmica e profissional de Adriano P. Almeida",
+  "author": "Adriano P. Almeida",
   "scripts": {
-    "dev": "gulp"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
   },
-  "author": "Nathan Randecker",
-  "license": "ISC",
   "dependencies": {
-    "browser-sync": "^2.26.3",
-    "gulp": "^4.0.0",
-    "gulp-concat": "^2.6.1",
-    "gulp-csso": "^3.0.1",
-    "gulp-imagemin": "^5.0.3",
-    "gulp-plumber": "^1.2.1",
-    "gulp-sass": "^4.0.2",
-    "gulp-uglify": "^3.0.1"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "astro": "^7.4.13",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

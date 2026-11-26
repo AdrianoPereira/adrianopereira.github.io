@@ -1,6 +1,8 @@
-_site
-.sass-cache
 node_modules
-.DS_STORE
-.sass-cache
-*.css.map
+dist
+.astro
+.DS_Store
+*.log
+
+# Documentos pessoais usados como fonte de conteúdo (não publicar)
+*.pdf
