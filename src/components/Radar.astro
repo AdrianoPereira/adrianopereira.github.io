@@ -15,8 +15,13 @@ const ticks = [10, 20, 30, 35, 40, 45, 50, 60];
 ---
 
 <figure class="radar">
-  <div class="radar-scope">
-    <canvas role="img" aria-label={ui.radar.label[lang]} width="640" height="640"></canvas>
+  <div class="radar-stage">
+    <span class="ping" aria-hidden="true"></span>
+    <span class="ping" aria-hidden="true"></span>
+    <div class="radar-scope">
+      <canvas role="img" aria-label={ui.radar.label[lang]} width="640" height="640"></canvas>
+      <span class="sweep" aria-hidden="true"></span>
+    </div>
   </div>
   <div class="radar-readout">
     <span aria-hidden="true">{ui.radar.lead[lang]} <b data-radar="lead">T+00 min</b></span>
@@ -32,12 +37,15 @@ const ticks = [10, 20, 30, 35, 40, 45, 50, 60];
 </figure>
 
 <script>
-  const canvas = document.querySelector<HTMLCanvasElement>('.radar canvas');
+  const figure = document.querySelector<HTMLElement>('.radar');
+  const canvas = figure?.querySelector<HTMLCanvasElement>('canvas');
   const ctx = canvas?.getContext('2d');
 
-  if (canvas && ctx) {
+  if (figure && canvas && ctx) {
     const N = 60; // células ao longo do diâmetro
-    const FRAMES = 7; // T+00 ... T+60, de 10 em 10 min
+    const END = 6; // o laço vai de T+00 a T+60 min (1 unidade = 10 min)
+    const STEP_MS = 90;
+    const LOOP_MS = 16_000;
     const THRESHOLDS = [10, 20, 30, 35, 40, 45, 50, 60];
     const css = getComputedStyle(document.documentElement);
     const colors = THRESHOLDS.map((_, i) => css.getPropertyValue(`--dbz-${i + 1}`).trim());
@@ -65,7 +73,7 @@ const ticks = [10, 20, 30, 35, 40, 45, 50, 60];
       return lerp(plane(zi), plane(zi + 1), w);
     };
 
-    /** Refletividade (dBZ) da célula (i, j) no quadro k. As células andam para nordeste. */
+    /** Refletividade (dBZ) da célula (i, j) no instante k. As células andam para nordeste. */
     const dbz = (i: number, j: number, k: number) => {
       const x = i / 11 - k * 0.16;
       const y = j / 11 + k * 0.1;
@@ -83,6 +91,9 @@ const ticks = [10, 20, 30, 35, 40, 45, 50, 60];
       const cell = size / N;
       const gap = Math.max(1, cell * 0.12);
       const r = N / 2;
+      // As descargas mudam a cada ~1,3 s; as recém-surgidas aparecem maiores.
+      const flashStep = Math.floor(k * 2);
+      const flashAge = k * 2 - flashStep;
 
       ctx.clearRect(0, 0, size, size);
       const strikes: [number, number][] = [];
@@ -98,7 +109,7 @@ const ticks = [10, 20, 30, 35, 40, 45, 50, 60];
           while (bin < THRESHOLDS.length - 1 && value >= THRESHOLDS[bin + 1]) bin++;
           ctx.fillStyle = colors[bin];
           ctx.fillRect(i * cell + gap / 2, j * cell + gap / 2, cell - gap, cell - gap);
-          if (value >= 45 && hash(i * 7 + 1, j * 13 + 5, k + 31) < 0.11) strikes.push([i, j]);
+          if (value >= 45 && hash(i * 7 + 1, j * 13 + 5, flashStep + 31) < 0.11) strikes.push([i, j]);
         }
       }
 
@@ -118,10 +129,11 @@ const ticks = [10, 20, 30, 35, 40, 45, 50, 60];
       ctx.stroke();
 
       // Descargas: o "+" dos mapas de detecção de raios.
+      const pop = 1 + 0.9 * Math.max(0, 1 - flashAge * 2.5);
       ctx.strokeStyle = '#fffbe6';
       ctx.lineWidth = Math.max(1.5, cell * 0.22);
       for (const [i, j] of strikes) {
-        const cx = (i + 0.5) * cell, cy = (j + 0.5) * cell, a = cell * 0.85;
+        const cx = (i + 0.5) * cell, cy = (j + 0.5) * cell, a = cell * 0.85 * pop;
         ctx.beginPath();
         ctx.moveTo(cx - a, cy);
         ctx.lineTo(cx + a, cy);
@@ -130,45 +142,53 @@ const ticks = [10, 20, 30, 35, 40, 45, 50, 60];
         ctx.stroke();
       }
 
-      if (lead) lead.textContent = `T+${String(k * 10).padStart(2, '0')} min`;
+      if (lead) lead.textContent = `T+${String(Math.round(k * 10)).padStart(2, '0')} min`;
       if (max) max.textContent = `${Math.min(65, Math.round(peak))} dBZ`;
       if (cg) cg.textContent = String(strikes.length).padStart(2, '0');
     };
 
-    let frame = 0;
+    let k = 0;
     const fit = () => {
       const px = Math.round(canvas.clientWidth * Math.min(2, window.devicePixelRatio || 1));
       if (px > 0 && px !== canvas.width) {
         canvas.width = px;
         canvas.height = px;
       }
-      draw(frame);
+      draw(k);
     };
     fit();
     new ResizeObserver(fit).observe(canvas);
 
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    let hold = 0;
     let paused = false;
-    const toggle = document.querySelector<HTMLButtonElement>('.radar-toggle');
+    let visible = true;
+    let hold = 0;
+
+    const toggle = figure.querySelector<HTMLButtonElement>('.radar-toggle');
     if (toggle && !still.matches) {
       toggle.hidden = false;
       toggle.addEventListener('click', () => {
         paused = !paused;
+        figure.classList.toggle('paused', paused);
         toggle.setAttribute('aria-pressed', String(paused));
         toggle.textContent = paused ? '▶' : '❚❚';
       });
     }
+
+    // Não gasta CPU com o radar fora da tela.
+    new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(figure);
+
     setInterval(() => {
-      if (paused || still.matches || document.hidden) return;
+      if (paused || !visible || still.matches || document.hidden) return;
       // Segura o último quadro por um instante antes de recomeçar o laço.
-      if (frame === FRAMES - 1 && hold < 2) {
-        hold++;
-        return;
+      if (k >= END) {
+        if (++hold < 1500 / STEP_MS) return;
+        hold = 0;
+        k = 0;
+      } else {
+        k = Math.min(END, k + (END * STEP_MS) / LOOP_MS);
       }
-      hold = 0;
-      frame = (frame + 1) % FRAMES;
-      draw(frame);
-    }, 1000);
+      draw(k);
+    }, STEP_MS);
   }
 </script>

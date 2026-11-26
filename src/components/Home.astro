@@ -11,6 +11,7 @@ import { interests, projects, reviewing } from '../data/research';
 import { publications, ME, type PubType } from '../data/publications';
 import { education, experience } from '../data/path';
 import { workshops } from '../data/workshops';
+import { talks } from '../data/talks';
 import { getCourses } from '../data/courses';
 
 interface Props {
@@ -21,46 +22,59 @@ const { lang } = Astro.props;
 const courses = await getCourses(lang);
 
 const titles = {
-  about: { pt: 'Da Amazônia ao radar', en: 'From the Amazon to the radar' },
-  research: { pt: 'A próxima hora de uma tempestade', en: 'The next hour of a storm' },
-  publications: { pt: 'O que já foi para o papel', en: 'What has made it to print' },
-  teaching: { pt: 'Em sala de aula', en: 'In the classroom' },
-  path: { pt: 'Como cheguei até aqui', en: 'How I got here' },
-  contact: { pt: 'Vamos conversar', en: 'Get in touch' },
+  about: { pt: 'Apresentação', en: 'Profile' },
+  research: { pt: 'Linhas de pesquisa e projetos', en: 'Research interests and projects' },
+  publications: { pt: 'Produção bibliográfica', en: 'Publications' },
+  teaching: { pt: 'Disciplinas e cursos', en: 'Courses and short courses' },
+  talks: { pt: 'Palestras e apresentações', en: 'Talks and presentations' },
+  path: { pt: 'Formação e experiência', en: 'Education and experience' },
+  contact: { pt: 'Entre em contato', en: 'Get in touch' },
 };
 
 const researchLead = {
-  pt: 'Tempestades severas mudam em minutos. Meu trabalho é fazer com que modelos de aprendizado profundo acompanhem esse ritmo: prever chuva e descargas elétricas nas próximas horas, a partir de dados de radar e de outras fontes, e medir com honestidade o quanto essas previsões se sustentam fora do laboratório.',
-  en: 'Severe storms change in minutes. My work is getting deep learning models to keep that pace: forecasting rain and lightning for the next few hours from radar and other data sources, and measuring honestly how well those forecasts hold up outside the lab.',
+  pt: 'Desenvolvo e avalio modelos de aprendizado profundo para a previsão imediata (nowcasting) de precipitação e de descargas elétricas atmosféricas, com foco na integração de dados heterogêneos, na avaliação em condições operacionais e na capacidade de generalização dos modelos.',
+  en: 'I develop and evaluate deep learning models for precipitation and lightning nowcasting, focusing on heterogeneous data integration, evaluation under operational conditions, and model generalization.',
 };
 
 const teachingLead = {
-  pt: 'Sou professor da Faculdade de Computação e Informática da Universidade Presbiteriana Mackenzie, no campus Alphaville, onde leciono nos cursos de Ciência da Computação, Sistemas de Informação e Análise e Desenvolvimento de Sistemas. Antes disso, dei aula onde havia gente querendo aprender a programar: monitorias, cursos de extensão e treinos para maratonas de programação.',
-  en: 'I am an assistant professor at the School of Computing and Informatics of Mackenzie Presbyterian University, Alphaville campus, teaching in the Computer Science, Information Systems, and Systems Analysis and Development programs. Before that, I taught wherever people wanted to learn to code: tutoring, short courses, and programming contest training.',
+  pt: 'Sou professor da Faculdade de Computação e Informática da Universidade Presbiteriana Mackenzie, campus Alphaville, nos cursos de Ciência da Computação, Sistemas de Informação e Análise e Desenvolvimento de Sistemas. Também ministrei cursos de extensão e minicursos de programação, análise de dados e aprendizado de máquina.',
+  en: 'I am an assistant professor at the School of Computing and Informatics of Mackenzie Presbyterian University, Alphaville campus, teaching in the Computer Science, Information Systems, and Systems Analysis and Development programs. I have also taught short courses on programming, data analysis, and machine learning.',
 };
 
 const contactLead = {
-  pt: 'Para falar de pesquisa, colaborações ou das disciplinas, o e-mail é o caminho mais curto.',
-  en: 'For research, collaborations, or anything about my courses, email is the shortest path.',
+  pt: 'Para assuntos de pesquisa, colaborações ou disciplinas, o contato preferencial é por e-mail.',
+  en: 'For research, collaborations, or course-related matters, email is the preferred contact.',
 };
+
+// Numeração das seções: Palestras só entra quando há itens.
+const order = ['about', 'research', 'publications', 'teaching', ...(talks.length ? ['talks'] : []), 'path', 'contact'];
+const num = (id: string) => String(order.indexOf(id) + 1).padStart(2, '0');
 
 // Publicações agrupadas por ano, do mais recente para o mais antigo.
 const types: PubType[] = ['journal', 'chapter', 'conference', 'abstract'];
 const count = (type: PubType) => publications.filter((p) => p.type === type).length;
 const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
 const workKind = { thesis: ui.path.thesis, dissertation: ui.path.dissertation, capstone: ui.path.capstone };
+
+const talkDate = (iso: string) => {
+  const date = new Date(`${iso}T12:00:00Z`);
+  return {
+    month: date.toLocaleDateString(htmlLang[lang], { month: 'short', timeZone: 'UTC' }).replace('.', ''),
+    year: date.getUTCFullYear(),
+  };
+};
 ---
 
 <Base lang={lang} alternates={paths.home}>
   <section class="hero">
     <div class="wrap">
-      <div>
+      <div class="hero-text">
         <h1>
           {profile.fullName}
           <small>{profile.role[lang]}</small>
         </h1>
         <p class="headline">
-          {profile.headline[lang].map((line) => <span>{line}</span>)}
+          {profile.headline[lang].map((line, i) => <span style={`--i:${i}`}>{line}</span>)}
         </p>
         <p class="intro">{profile.intro[lang]}</p>
         <ul class="links">
@@ -76,14 +90,14 @@ const workKind = { thesis: ui.path.thesis, dissertation: ui.path.dissertation, c
     </div>
   </section>
 
-  <section class="now" aria-label={ui.now[lang]}>
+  <section class="now" aria-labelledby="now-title">
     <div class="wrap">
-      <h2 class="sr-only">{ui.now[lang]}</h2>
+      <h2 class="sr-only" id="now-title">{ui.now[lang]}</h2>
       <ul>
         {now.map((item) => (
           <li>
             <p class="mono">
-              <b>{ui.now[lang]}</b>
+              <b class="live">{ui.now[lang]}</b>
               {item.since && ` · ${ui.since[lang]} ${item.since}`}
             </p>
             <h3>{item.where[lang]}</h3>
@@ -95,7 +109,7 @@ const workKind = { thesis: ui.path.thesis, dissertation: ui.path.dissertation, c
     </div>
   </section>
 
-  <Section id="about" number="01" label={ui.nav.about[lang]} title={titles.about[lang]}>
+  <Section id="about" number={num('about')} label={ui.nav.about[lang]} title={titles.about[lang]}>
     <div class="about">
       <div class="prose">
         {about.paragraphs.map((p) => <p>{p[lang]}</p>)}
@@ -103,15 +117,14 @@ const workKind = { thesis: ui.path.thesis, dissertation: ui.path.dissertation, c
       <aside>
         <figure class="snapshot">
           <Image src={photo} alt={about.photoAlt[lang]} width={480} height={480} quality={80} />
-          <figcaption>{about.photoCaption[lang]}</figcaption>
         </figure>
         <p class="aside-note">{about.aside[lang]}</p>
       </aside>
     </div>
   </Section>
 
-  <Section id="research" number="02" label={ui.nav.research[lang]} title={titles.research[lang]}>
-    <p class="teaching-lead">{researchLead[lang]}</p>
+  <Section id="research" number={num('research')} label={ui.nav.research[lang]} title={titles.research[lang]}>
+    <p class="lead">{researchLead[lang]}</p>
 
     <h3 class="sub">{ui.research.interests[lang]}</h3>
     <ul class="chips">
@@ -151,7 +164,7 @@ const workKind = { thesis: ui.path.thesis, dissertation: ui.path.dissertation, c
     </ul>
   </Section>
 
-  <Section id="publications" number="03" label={ui.nav.publications[lang]} title={titles.publications[lang]}>
+  <Section id="publications" number={num('publications')} label={ui.nav.publications[lang]} title={titles.publications[lang]}>
     <div class="filters" role="group" aria-label={ui.pubs.filter[lang]} hidden>
       <button type="button" data-filter="all" aria-pressed="true">
         {ui.pubs.all[lang]}<sup>{publications.length}</sup>
@@ -201,8 +214,8 @@ const workKind = { thesis: ui.path.thesis, dissertation: ui.path.dissertation, c
     </p>
   </Section>
 
-  <Section id="teaching" number="04" label={ui.nav.teaching[lang]} title={titles.teaching[lang]}>
-    <p class="teaching-lead">{teachingLead[lang]}</p>
+  <Section id="teaching" number={num('teaching')} label={ui.nav.teaching[lang]} title={titles.teaching[lang]}>
+    <p class="lead">{teachingLead[lang]}</p>
 
     {courses.length > 0 && (
       <>
@@ -219,7 +232,7 @@ const workKind = { thesis: ui.path.thesis, dissertation: ui.path.dissertation, c
                   <a href={paths.course[lang](slug)}>{entry.data.title}</a>
                 </h4>
                 <p>{entry.data.summary}</p>
-                <span class="go" aria-hidden="true">{ui.teaching.material[lang]} →</span>
+                <span class="go" aria-hidden="true">{ui.teaching.material[lang]} <i>→</i></span>
               </article>
             </li>
           ))}
@@ -241,41 +254,82 @@ const workKind = { thesis: ui.path.thesis, dissertation: ui.path.dissertation, c
     </ul>
   </Section>
 
-  <Section id="path" number="05" label={ui.nav.path[lang]} title={titles.path[lang]}>
+  {talks.length > 0 && (
+    <Section id="talks" number={num('talks')} label={ui.nav.talks[lang]} title={titles.talks[lang]}>
+      <ul class="talks">
+        {talks.map((talk) => {
+          const date = talkDate(talk.date);
+          const links = (
+            [
+              [ui.talks.slides[lang], talk.slides],
+              [ui.talks.video[lang], talk.video],
+              [ui.talks.page[lang], talk.page],
+            ] as [string, string | undefined][]
+          ).flatMap(([label, url]) => (url ? [{ label, url }] : []));
+          return (
+            <li class="talk">
+              <time class="talk-date" datetime={talk.date}>
+                <span>{date.month}</span>
+                <b>{date.year}</b>
+              </time>
+              <div>
+                <p class="mono">
+                  <span class="tag">{talk.kind[lang]}</span>
+                  {talk.draft && <span class="tag on">{ui.teaching.draft[lang]}</span>}
+                </p>
+                <h4>{t(talk.title, lang)}</h4>
+                <p class="where">
+                  {talk.event}
+                  {talk.place && ` · ${talk.place}`}
+                </p>
+                {links.length > 0 && (
+                  <ul class="talk-links">
+                    {links.map((link) => (
+                      <li>
+                        <a href={link.url}>{link.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  )}
+
+  <Section id="path" number={num('path')} label={ui.nav.path[lang]} title={titles.path[lang]}>
     <div class="path">
       <div>
         <h3 class="sub">{ui.path.education[lang]}</h3>
-        <ul class="rows">
+        <ul class="timeline">
           {education.map((item) => (
             <li>
               <span class="mono">{item.period}</span>
-              <div>
-                <strong>{item.degree[lang]}</strong>
-                <small>{item.institution[lang]} · {item.place}</small>
-                <p class="work">
-                  <i>{workKind[item.workKind][lang]}:</i>{' '}
-                  <span lang={item.workLang === lang ? undefined : htmlLang[item.workLang]}>{item.work}</span>
-                </p>
-                <small>
-                  {ui.path.advisor[lang]}: {item.advisor}
-                  {item.scholarship && ` · ${ui.path.scholarship[lang]}: ${item.scholarship}`}
-                </small>
-              </div>
+              <strong>{item.degree[lang]}</strong>
+              <small>{item.institution[lang]} · {item.place}</small>
+              <p class="work">
+                <i>{workKind[item.workKind][lang]}:</i>{' '}
+                <span lang={item.workLang === lang ? undefined : htmlLang[item.workLang]}>{item.work}</span>
+              </p>
+              <small>
+                {ui.path.advisor[lang]}: {item.advisor}
+                {item.scholarship && ` · ${ui.path.scholarship[lang]}: ${item.scholarship}`}
+              </small>
             </li>
           ))}
         </ul>
       </div>
       <div>
         <h3 class="sub">{ui.path.experience[lang]}</h3>
-        <ul class="rows">
+        <ul class="timeline">
           {experience.map((job) => (
-            <li>
+            <li class:list={{ current: job.current }}>
               <span class="mono">{job.period}{job.current && ui.present[lang]}</span>
-              <div>
-                <strong>{job.role[lang]}</strong>
-                <small>{t(job.org, lang)}</small>
-                {job.note && <small>{job.note[lang]}</small>}
-              </div>
+              <strong>{job.role[lang]}</strong>
+              <small>{t(job.org, lang)}</small>
+              {job.note && <small>{job.note[lang]}</small>}
             </li>
           ))}
         </ul>
@@ -283,8 +337,8 @@ const workKind = { thesis: ui.path.thesis, dissertation: ui.path.dissertation, c
     </div>
   </Section>
 
-  <Section id="contact" number="06" label={ui.nav.contact[lang]} title={titles.contact[lang]}>
-    <p class="teaching-lead">{contactLead[lang]}</p>
+  <Section id="contact" number={num('contact')} label={ui.nav.contact[lang]} title={titles.contact[lang]}>
+    <p class="lead">{contactLead[lang]}</p>
     <p style="margin-top:1.75rem">
       <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
     </p>
@@ -312,7 +366,10 @@ const workKind = { thesis: ui.path.thesis, dissertation: ui.path.dissertation, c
           let visible = 0;
           year.querySelectorAll<HTMLElement>('.pub').forEach((pub) => {
             pub.hidden = filter !== 'all' && pub.dataset.type !== filter;
-            if (!pub.hidden) visible++;
+            if (!pub.hidden) {
+              visible++;
+              pub.classList.add('in'); // itens filtrados aparecem sem esperar a rolagem
+            }
           });
           year.hidden = visible === 0;
         });

@@ -26,6 +26,7 @@ npm run preview   # serve o build final
 | Publicações                             | `src/data/publications.ts`       |
 | Formação e atuação profissional         | `src/data/path.ts`               |
 | Cursos de extensão e minicursos         | `src/data/workshops.ts`          |
+| Palestras e apresentações               | `src/data/talks.ts`              |
 | Disciplinas (uma página para cada)      | `src/content/teaching/`          |
 | Rótulos da interface (menu, botões)     | `src/i18n/index.ts`              |
 | Cores, tipografia e layout              | `src/styles/global.css`          |
@@ -45,6 +46,13 @@ Títulos de publicações ficam no idioma original.
 
 As disciplinas aparecem na seção Ensino ordenadas pelo campo `term` (semestre), da mais
 recente para a mais antiga.
+
+## Adicionando uma palestra
+
+Acrescente um item em `src/data/talks.ts` (data, título, tipo, evento, local e, se houver,
+links para slides, vídeo e página do evento). A seção Palestras e o item do menu aparecem
+automaticamente quando existe ao menos uma palestra publicada; o exemplo que vem no arquivo
+está marcado com `draft: true` e só aparece em `npm run dev`.
 
 ## Adicionando uma publicação
 

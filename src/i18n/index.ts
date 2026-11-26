@@ -25,6 +25,7 @@ export const ui = {
     research: { pt: 'Pesquisa', en: 'Research' },
     publications: { pt: 'Publicações', en: 'Publications' },
     teaching: { pt: 'Ensino', en: 'Teaching' },
+    talks: { pt: 'Palestras', en: 'Talks' },
     path: { pt: 'Trajetória', en: 'Background' },
     contact: { pt: 'Contato', en: 'Contact' },
   },
@@ -89,6 +90,12 @@ export const ui = {
     topics: { pt: 'Tópicos', en: 'Topics' },
   },
 
+  talks: {
+    slides: { pt: 'Slides', en: 'Slides' },
+    video: { pt: 'Vídeo', en: 'Video' },
+    page: { pt: 'Página do evento', en: 'Event page' },
+  },
+
   path: {
     education: { pt: 'Formação', en: 'Education' },
     experience: { pt: 'Atuação profissional', en: 'Experience' },
@@ -110,7 +117,7 @@ export const ui = {
   },
 
   notFound: {
-    title: { pt: 'Nada no radar', en: 'Nothing on the radar' },
+    title: { pt: 'Página não encontrada', en: 'Page not found' },
     body: {
       pt: 'Esta página não existe ou mudou de lugar.',
       en: 'This page does not exist or has moved.',
