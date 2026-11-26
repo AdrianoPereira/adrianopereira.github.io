@@ -53,7 +53,7 @@ const contentLang = course.translated ? undefined : htmlLang.pt;
                 <ul>
                   {data.links.map((link) => (
                     <li>
-                      <a href={link.url}>{link.label}</a>
+                      <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
                     </li>
                   ))}
                 </ul>
@@ -68,4 +68,14 @@ const contentLang = course.translated ? undefined : htmlLang.pt;
       </div>
     </div>
   </article>
+
+  <script>
+    // Links externos escritos no Markdown da disciplina abrem em nova aba.
+    document.querySelectorAll<HTMLAnchorElement>('.md a[href^="http"]').forEach((a) => {
+      if (a.host !== location.host) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  </script>
 </Base>

@@ -145,7 +145,7 @@ const person = {
           {new Date().toLocaleDateString(htmlLang[lang], { year: 'numeric', month: 'long' })}
         </p>
         <ul>
-          <li><a href={profile.repo}>{ui.footer.source[lang]}</a></li>
+          <li><a href={profile.repo} target="_blank" rel="noopener noreferrer">{ui.footer.source[lang]}</a></li>
           <li><a href="#main">{ui.footer.top[lang]}</a></li>
         </ul>
       </div>

@@ -81,7 +81,7 @@ const talkDate = (iso: string) => {
           <li><a href={`mailto:${profile.email}`}>{ui.contact.email[lang]}</a></li>
           {profile.links.map((link) => (
             <li>
-              <a href={link.url} rel="me noopener">{link.label}</a>
+              <a href={link.url} target="_blank" rel="me noopener noreferrer">{link.label}</a>
             </li>
           ))}
         </ul>
@@ -185,7 +185,7 @@ const talkDate = (iso: string) => {
             .map((pub) => (
               <li class="pub" data-type={pub.type}>
                 <h4 lang={(pub.lang ?? 'en') === lang ? undefined : htmlLang[pub.lang ?? 'en']}>
-                  {pub.url ? <a href={pub.url}>{pub.title}</a> : pub.title}
+                  {pub.url ? <a href={pub.url} target="_blank" rel="noopener noreferrer">{pub.title}</a> : pub.title}
                 </h4>
                 <p class="authors">
                   {pub.authors.map((author, i) => (
@@ -208,9 +208,9 @@ const talkDate = (iso: string) => {
 
     <p class="more">
       {ui.pubs.full[lang]}{' '}
-      <a href={profile.links[0].url}>Lattes</a>{' '}
+      <a href={profile.links[0].url} target="_blank" rel="noopener noreferrer">Lattes</a>{' '}
       {ui.pubs.and[lang]}{' '}
-      <a href={profile.links[1].url}>ORCID</a>.
+      <a href={profile.links[1].url} target="_blank" rel="noopener noreferrer">ORCID</a>.
     </p>
   </Section>
 
@@ -286,7 +286,7 @@ const talkDate = (iso: string) => {
                   <ul class="talk-links">
                     {links.map((link) => (
                       <li>
-                        <a href={link.url}>{link.label}</a>
+                        <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
                       </li>
                     ))}
                   </ul>
@@ -345,7 +345,7 @@ const talkDate = (iso: string) => {
     <ul class="links">
       {profile.links.map((link) => (
         <li>
-          <a href={link.url} rel="me noopener">{link.label}</a>
+          <a href={link.url} target="_blank" rel="me noopener noreferrer">{link.label}</a>
         </li>
       ))}
     </ul>
