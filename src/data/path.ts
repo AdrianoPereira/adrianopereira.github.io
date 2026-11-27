@@ -106,7 +106,7 @@ export const experience: Job[] = [
   },
   {
     period: '2017–2019',
-    role: { pt: 'Desenvolvedor (bolsista)', en: 'Developer (scholarship holder)' },
+    role: { pt: 'Desenvolvedor Fullstack', en: 'Fullstack Developer' },
     org: {
       pt: 'Defensoria Pública do Estado de Roraima',
       en: 'Roraima State Public Defender’s Office',
