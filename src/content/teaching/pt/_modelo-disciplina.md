@@ -15,7 +15,7 @@ links:
     url: https://github.com/AdrianoPereira
 ---
 
-Este arquivo é um modelo. Copie, renomeie (o nome do arquivo vira o endereço da página)
+Este arquivo é um modelo. Copie para a pasta da disciplina com o nome do período (ex.: `pt/minha-disciplina/2027-1.md`)
 e escreva aqui o que quiser em Markdown: ementa, avaliação, cronograma, materiais.
 
 ## Avaliação

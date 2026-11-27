@@ -1,7 +1,8 @@
 ---
-import CoursePage from '../../components/CoursePage.astro';
-import { getCourses, type Course } from '../../data/courses';
+import CoursePage from '../../../components/CoursePage.astro';
+import { getCourses, type Course } from '../../../data/courses';
 
+// /<disciplina>/ mostra o período em destaque (em andamento, ou o mais recente).
 export async function getStaticPaths() {
   return (await getCourses('pt')).map((course) => ({ params: { slug: course.slug }, props: { course } }));
 }

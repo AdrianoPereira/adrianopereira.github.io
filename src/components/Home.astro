@@ -266,29 +266,38 @@ const talkDate = (iso: string) => {
     {courses.length > 0 && (
       <>
         <h3 class="sub">{ui.teaching.current[lang]}</h3>
-        <ul class="courses">
-          {courses.map(({ slug, entry, status }) => (
-            <li>
-              <article class="course">
-                <p class="mono">
-                  <span>{entry.data.term}</span>
-                  {entry.data.draft ? (
-                    <span class="tag on">{ui.teaching.draft[lang]}</span>
-                  ) : (
-                    <span class:list={['tag', { on: status === 'ongoing', soon: status === 'upcoming', done: status === 'finished' }]}>
-                      {ui.teaching.status[status][lang]}
-                    </span>
-                  )}
-                </p>
-                <h4>
-                  <a href={paths.course[lang](slug)}>{entry.data.title}</a>
-                </h4>
-                <p>{entry.data.summary}</p>
-                <span class="go" aria-hidden="true">{ui.teaching.material[lang]} <i>→</i></span>
-              </article>
-            </li>
-          ))}
-        </ul>
+        <div class="carousel">
+          <div class="carousel-nav" hidden>
+            <button type="button" data-dir="-1" aria-label={ui.teaching.prev[lang]}>←</button>
+            <button type="button" data-dir="1" aria-label={ui.teaching.next[lang]}>→</button>
+          </div>
+          <ul class="courses carousel-track">
+            {courses.map(({ slug, current, offerings }) => (
+              <li>
+                <article class="course">
+                  <p class="mono">
+                    <span>{current.entry.data.program}</span>
+                    {current.entry.data.draft ? (
+                      <span class="tag on">{ui.teaching.draft[lang]}</span>
+                    ) : (
+                      <span class:list={['tag', { on: current.status === 'ongoing', soon: current.status === 'upcoming', done: current.status === 'finished' }]}>
+                        {ui.teaching.status[current.status][lang]}
+                      </span>
+                    )}
+                  </p>
+                  <h4>
+                    <a href={paths.course[lang](slug)}>{current.entry.data.title}</a>
+                  </h4>
+                  <p>{current.entry.data.summary}</p>
+                  <p class="course-terms mono">
+                    {ui.teaching.periods[lang]}: {offerings.map((o) => o.label).join(' · ')}
+                  </p>
+                  <span class="go" aria-hidden="true">{ui.teaching.material[lang]} <i>→</i></span>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
       </>
     )}
 
@@ -420,6 +429,31 @@ const talkDate = (iso: string) => {
   </Section>
 
   <script>
+    // Carrossel de disciplinas: as setas rolam a faixa; sem JavaScript, ela rola com o dedo ou o mouse.
+    document.querySelectorAll<HTMLElement>('.carousel').forEach((carousel) => {
+      const track = carousel.querySelector<HTMLElement>('.carousel-track');
+      const nav = carousel.querySelector<HTMLElement>('.carousel-nav');
+      if (!track || !nav) return;
+      const [prev, next] = nav.querySelectorAll<HTMLButtonElement>('button');
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        nav.hidden = max <= 4;
+        prev.disabled = track.scrollLeft <= 4;
+        next.disabled = track.scrollLeft >= max - 4;
+      };
+      nav.addEventListener('click', (event) => {
+        const button = (event.target as HTMLElement).closest('button');
+        if (!button) return;
+        const card = track.firstElementChild as HTMLElement | null;
+        const step = (card?.offsetWidth ?? track.clientWidth) + 16;
+        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollBy({ left: Number(button.dataset.dir) * step, behavior: smooth ? 'smooth' : 'auto' });
+      });
+      track.addEventListener('scroll', update, { passive: true });
+      new ResizeObserver(update).observe(track);
+      update();
+    });
+
     // Filtro de publicações. Sem JavaScript, a lista completa continua visível.
     const bar = document.querySelector<HTMLElement>('.filters');
     if (bar) {

@@ -3,13 +3,14 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
- * Disciplinas. Um arquivo Markdown por disciplina e por idioma:
- *   src/content/teaching/pt/<slug>.md   (obrigatório)
- *   src/content/teaching/en/<slug>.md   (opcional; sem ele, a página em inglês mostra o texto em português)
+ * Disciplinas. Uma pasta por disciplina e, dentro dela, um arquivo Markdown por período:
+ *   src/content/teaching/pt/<disciplina>/<período>.md   (obrigatório), ex.: pt/arquitetura-de-software/2026-2.md
+ *   src/content/teaching/en/<disciplina>/<período>.md   (opcional; sem ele, a página em inglês mostra o texto em português)
+ * O período vem do campo `term`; o nome do arquivo é só organização.
  * Arquivos que começam com "_" são ignorados.
  */
 const teaching = defineCollection({
-  loader: glob({ pattern: '{pt,en}/[^_]*.md', base: './src/content/teaching' }),
+  loader: glob({ pattern: '{pt,en}/*/[^_]*.md', base: './src/content/teaching' }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),

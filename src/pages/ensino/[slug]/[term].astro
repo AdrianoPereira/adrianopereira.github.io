@@ -1,0 +1,16 @@
+---
+import CoursePage from '../../../components/CoursePage.astro';
+import { getOfferingPaths, type Course, type Offering } from '../../../data/courses';
+
+// /<disciplina>/<período>/ mostra um período específico.
+export async function getStaticPaths() {
+  return getOfferingPaths('pt');
+}
+
+interface Props {
+  course: Course;
+  offering: Offering;
+}
+---
+
+<CoursePage lang="pt" course={Astro.props.course} offering={Astro.props.offering} />

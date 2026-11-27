@@ -35,25 +35,34 @@ npm run preview   # serve o build final
 Todo texto tem as duas versões lado a lado, no formato `{ pt: '...', en: '...' }`.
 Títulos de publicações ficam no idioma original.
 
-## Adicionando uma disciplina
+## Adicionando uma disciplina ou um novo período
 
-1. Copie `src/content/teaching/pt/_modelo-disciplina.md` para um novo arquivo na mesma pasta.
-   O novo nome não pode começar com `_` (arquivos com `_` são ignorados, como o modelo).
-   O nome do arquivo vira o endereço: `banco-de-dados.md` → `/ensino/banco-de-dados/`.
-2. Preencha o cabeçalho (título, resumo, semestre, tópicos, links) e escreva o restante em
-   Markdown: ementa, avaliação, cronograma, materiais.
-3. Remova a linha `draft: true` quando quiser publicar. Rascunhos só aparecem em `npm run dev`.
-4. Opcional: crie `src/content/teaching/en/<mesmo-nome>.md` com a versão em inglês.
-   Sem ela, a página em inglês mostra o texto em português com um aviso.
+Cada disciplina é uma pasta, e cada período (semestre) em que ela é ministrada é um arquivo:
 
-As disciplinas aparecem na seção Ensino ordenadas pelo campo `term` (semestre), da mais
-recente para a mais antiga.
+```
+src/content/teaching/pt/arquitetura-de-software/2026-2.md
+src/content/teaching/pt/arquitetura-de-software/2027-1.md
+```
 
-Cada cartão mostra a situação da disciplina: **em breve**, **em andamento** ou **concluída**.
-Ela é calculada a partir do semestre (`2026.2` = agosto a dezembro; `2026.1` = fevereiro a
-meados de julho) na data em que o site é gerado, então muda no primeiro deploy depois da
-virada do semestre. Para fixar manualmente, adicione ao cabeçalho `status: upcoming`,
-`status: ongoing` ou `status: finished`.
+- **Nova disciplina:** crie a pasta `src/content/teaching/pt/<nome-da-disciplina>/` e copie
+  para dentro dela o modelo `src/content/teaching/pt/_modelo-disciplina.md`, com o nome do
+  período (ex.: `2027-1.md`). O nome da pasta vira o endereço: `/ensino/<nome-da-disciplina>/`.
+- **Novo período de uma disciplina existente:** copie o arquivo do período anterior na mesma
+  pasta, renomeie (ex.: `2027-1.md`) e troque o campo `term` (ex.: `term: "2027.1"`).
+  Depois ajuste o que mudou: plano de aulas, avaliação, materiais.
+- Remova a linha `draft: true`, se houver, para publicar. Rascunhos só aparecem em `npm run dev`.
+- Opcional: crie o mesmo arquivo em `src/content/teaching/en/...` com a versão em inglês.
+  Sem ela, a página em inglês mostra o texto em português com um aviso.
+
+Na página inicial há um cartão por disciplina, em carrossel. A página da disciplina
+(`/ensino/<disciplina>/`) abre no período em andamento (ou no mais recente) e traz os botões
+para navegar entre os períodos; cada período também tem endereço próprio
+(`/ensino/<disciplina>/2026-2/`).
+
+A situação (**em breve**, **em andamento** ou **concluída**) é calculada a partir do campo
+`term` (`2026.2` = agosto a dezembro; `2026.1` = fevereiro a meados de julho) na data em que
+o site é gerado, então muda no primeiro deploy depois da virada do semestre. Para fixar
+manualmente, adicione ao cabeçalho `status: upcoming`, `status: ongoing` ou `status: finished`.
 
 ## Adicionando uma palestra
 

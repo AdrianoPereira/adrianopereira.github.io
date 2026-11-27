@@ -2,46 +2,67 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { htmlLang, paths, ui, type Lang } from '../i18n';
-import type { Course } from '../data/courses';
+import type { Course, Offering } from '../data/courses';
 
 interface Props {
   lang: Lang;
   course: Course;
+  /** Período exibido. Sem ele, mostra o período em destaque (em andamento, ou o mais recente). */
+  offering?: Offering;
 }
 
-const { lang, course } = Astro.props;
-const { data } = course.entry;
-const { Content } = await render(course.entry);
+const { lang, course, offering = course.current } = Astro.props;
+const { data } = offering.entry;
+const { Content } = await render(offering.entry);
 
-const alternates = { pt: paths.course.pt(course.slug), en: paths.course.en(course.slug) };
+// O endereço canônico é sempre o do período, mesmo quando a página é a /ensino/<disciplina>/.
+const alternates = {
+  pt: paths.course.pt(course.slug, offering.termSlug),
+  en: paths.course.en(course.slug, offering.termSlug),
+};
 // Na página em inglês sem tradução, o conteúdo é marcado como português.
-const contentLang = course.translated ? undefined : htmlLang.pt;
+const contentLang = offering.translated ? undefined : htmlLang.pt;
+const statusClass = (o: Offering) => ({ on: o.status === 'ongoing', soon: o.status === 'upcoming', done: o.status === 'finished' });
 ---
 
-<Base lang={lang} title={data.title} description={data.summary} alternates={alternates} noindex={data.draft || !course.translated}>
+<Base lang={lang} title={`${data.title} (${offering.label})`} description={data.summary} alternates={alternates} noindex={data.draft || !offering.translated}>
   <article class="course-page">
     <div class="wrap">
       <a class="back" href={`${paths.home[lang]}#teaching`}>← {ui.teaching.back[lang]}</a>
 
-      {!course.translated && <p class="notice">{ui.teaching.onlyPt[lang]}</p>}
+      {!offering.translated && <p class="notice">{ui.teaching.onlyPt[lang]}</p>}
 
       <div lang={contentLang}>
         <header>
           <p class="mono meta">
-            <b>{data.term}</b>
+            <b>{offering.label}</b>
             {data.code && ` · ${data.code}`} · {data.institution}
             {data.program && ` · ${data.program}`}
             {data.draft && ` · ${ui.teaching.draft[lang]}`}
           </p>
-          <p class="course-status">
-            <span class:list={['tag', { on: course.status === 'ongoing', soon: course.status === 'upcoming', done: course.status === 'finished' }]}>
-              {ui.teaching.status[course.status][lang]}
-            </span>
-          </p>
           <h1>{data.title}</h1>
           <p class="summary">{data.summary}</p>
         </header>
+      </div>
 
+      <nav class="periods" aria-label={ui.teaching.periods[lang]}>
+        <span class="periods-label">{ui.teaching.periods[lang]}</span>
+        <ul>
+          {course.offerings.map((o) => (
+            <li>
+              <a
+                href={paths.course[lang](course.slug, o.termSlug)}
+                aria-current={o.term === offering.term ? 'page' : undefined}
+              >
+                {o.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <span class:list={['tag', statusClass(offering)]}>{ui.teaching.status[offering.status][lang]}</span>
+      </nav>
+
+      <div lang={contentLang}>
         {(data.topics.length > 0 || data.links.length > 0) && (
           <div class="course-facts">
             {data.topics.length > 0 && (

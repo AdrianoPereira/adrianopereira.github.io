@@ -13,8 +13,8 @@ export const htmlLang: Record<Lang, string> = { pt: 'pt-BR', en: 'en' };
 export const paths = {
   home: { pt: '/', en: '/en/' },
   course: {
-    pt: (slug: string) => `/ensino/${slug}/`,
-    en: (slug: string) => `/en/teaching/${slug}/`,
+    pt: (slug: string, term?: string) => `/ensino/${slug}/${term ? `${term}/` : ''}`,
+    en: (slug: string, term?: string) => `/en/teaching/${slug}/${term ? `${term}/` : ''}`,
   },
   blog: { pt: '/blog/', en: '/en/blog/' },
   post: {
@@ -89,6 +89,9 @@ export const ui = {
     past: { pt: 'Cursos de extensão e minicursos', en: 'Short courses and workshops' },
     material: { pt: 'Material e plano de aulas', en: 'Materials and schedule' },
     draft: { pt: 'rascunho', en: 'draft' },
+    periods: { pt: 'Períodos', en: 'Terms' },
+    prev: { pt: 'Disciplinas anteriores', en: 'Previous courses' },
+    next: { pt: 'Próximas disciplinas', en: 'Next courses' },
     status: {
       upcoming: { pt: 'em breve', en: 'upcoming' },
       ongoing: { pt: 'em andamento', en: 'ongoing' },
