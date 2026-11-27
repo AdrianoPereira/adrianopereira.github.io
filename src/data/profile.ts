@@ -13,8 +13,8 @@ export const profile = {
 
   // Frase de abertura. As quebras de linha são intencionais.
   headline: {
-    pt: ['Aprendizado profundo', 'para previsão imediata', 'de tempestades.'],
-    en: ['Deep learning', 'for nowcasting', 'severe storms.'],
+    pt: ['Olá, sou Adriano.', 'Ensino computação', 'e pesquiso IA.'],
+    en: ['Hi, I’m Adriano.', 'I teach computing', 'and research AI.'],
   },
 
   intro: {
