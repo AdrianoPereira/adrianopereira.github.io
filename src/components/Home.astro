@@ -15,6 +15,7 @@ import { talks } from '../data/talks';
 import { getCourses } from '../data/courses';
 import { getPosts } from '../data/posts';
 import { roman, sigilPath } from '../data/sigils';
+import { brands } from '../data/brands';
 
 interface Props {
   lang: Lang;
@@ -111,10 +112,18 @@ const talkDate = (iso: string) => {
         </p>
         <p class="intro">{profile.intro[lang]}</p>
         <ul class="links">
-          <li><a href={`mailto:${profile.email}`}>{ui.contact.email[lang]}</a></li>
+          <li>
+            <a href={`mailto:${profile.email}`}>
+              <svg class="brand-icon" viewBox={brands.email.viewBox} aria-hidden="true"><path d={brands.email.d} fill="currentColor" /></svg>
+              {ui.contact.email[lang]}
+            </a>
+          </li>
           {profile.links.map((link) => (
             <li>
-              <a href={link.url} target="_blank" rel="me noopener noreferrer">{link.label}</a>
+              <a href={link.url} target="_blank" rel="me noopener noreferrer">
+                <svg class="brand-icon" viewBox={brands[link.id].viewBox} aria-hidden="true"><path d={brands[link.id].d} fill="currentColor" /></svg>
+                {link.label}
+              </a>
             </li>
           ))}
         </ul>

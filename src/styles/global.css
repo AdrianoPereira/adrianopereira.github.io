@@ -466,6 +466,24 @@ button {
   font-size: 0.875rem;
 }
 
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.brand-icon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.links a:hover .brand-icon {
+  color: var(--accent);
+}
+
 .links a:not([href^='mailto:'])::after {
   content: ' ↗' / '';
   color: var(--muted);
