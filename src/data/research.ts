@@ -68,6 +68,7 @@ export const projects: Project[] = [
 ];
 
 export const reviewing: { journal: string; since: string }[] = [
+  { journal: 'npj Climate and Atmospheric Science', since: '2026' },
   { journal: 'IEEE Access', since: '2026' },
   { journal: 'Weather, Climate, and Society', since: '2025' },
   { journal: 'Earth Systems and Environment', since: '2025' },
