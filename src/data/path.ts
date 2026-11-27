@@ -68,7 +68,7 @@ export const experience: Job[] = [
   {
     period: '2026–',
     current: true,
-    role: { pt: 'Professor Assistente Doutor I', en: 'Assistant Professor' },
+    role: { pt: 'Professor Assistente Doutor I', en: 'Assistant Professor (Professor Assistente Doutor I)' },
     org: { pt: 'Universidade Presbiteriana Mackenzie', en: 'Mackenzie Presbyterian University' },
     note: {
       pt: 'Faculdade de Computação e Informática, campus Alphaville.',
