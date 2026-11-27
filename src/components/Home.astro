@@ -50,27 +50,20 @@ const contactLead = {
   en: 'For research, collaborations, or course-related matters, email is the preferred contact.',
 };
 
-// Ficha do topo, ao lado do título.
+// Ficha do topo, em formato de carta de RPG. Os números são contados dos dados do site.
+const thisYear = new Date().getFullYear();
+const level = thisYear - 2017; // anos de atuação profissional
+const attrs = [
+  { value: publications.length, label: ui.sheet.publications },
+  { value: publications.filter((p) => p.type === 'journal').length, label: ui.sheet.journals },
+  { value: projects.length, label: ui.sheet.projects },
+  { value: thisYear - 2019, label: ui.sheet.years }, // início do mestrado
+];
 const sheet = [
-  {
-    label: ui.sheet.position,
-    value: { pt: 'Professor · Universidade Presbiteriana Mackenzie', en: 'Assistant Professor · Mackenzie Presbyterian University' },
-  },
-  {
-    label: ui.sheet.degree,
-    value: { pt: 'Doutor em Computação Aplicada · INPE, 2026', en: 'PhD in Applied Computing · INPE, 2026' },
-  },
-  {
-    label: ui.sheet.research,
-    value: { pt: 'Previsão imediata de tempestades', en: 'Severe storm nowcasting' },
-  },
-  {
-    label: ui.sheet.output,
-    value: {
-      pt: `${publications.length} ${ui.sheet.publications.pt}`,
-      en: `${publications.length} ${ui.sheet.publications.en}`,
-    },
-  },
+  { label: ui.sheet.class, value: { pt: 'Professor · Pesquisador', en: 'Professor · Researcher' } },
+  { label: ui.sheet.guild, value: { pt: 'Universidade Presbiteriana Mackenzie', en: 'Mackenzie Presbyterian University' } },
+  { label: ui.sheet.title, value: { pt: 'Doutor em Computação Aplicada · INPE', en: 'PhD in Applied Computing · INPE' } },
+  { label: ui.sheet.quest, value: { pt: 'Previsão imediata de tempestades', en: 'Severe storm nowcasting' } },
 ];
 
 // Numeração das seções: Palestras e Blog só entram quando há itens.
@@ -113,10 +106,29 @@ const talkDate = (iso: string) => {
           ))}
         </ul>
       </div>
-      <figure class="sheet">
+      <figure class="sheet" aria-label={ui.sheet.label[lang]}>
+        <div class="card-head">
+          <p>
+            <strong>{profile.name}</strong>
+            <span>{lang === 'pt' ? 'Cientista da computação' : 'Computer scientist'}</span>
+          </p>
+          <p class="level" title={ui.sheet.levelHint[lang]}>
+            <span aria-hidden="true">{ui.sheet.level[lang]}</span>
+            <b aria-hidden="true">{level}</b>
+            <span class="sr-only">{ui.sheet.levelHint[lang]}: {level}</span>
+          </p>
+        </div>
         <div class="portrait">
           <Image src={photo} alt={about.photoAlt[lang]} width={720} height={720} fit="cover" position="top" quality={85} loading="eager" />
         </div>
+        <ul class="attrs">
+          {attrs.map((attr) => (
+            <li>
+              <b>{attr.value}</b>
+              <span>{attr.label[lang]}</span>
+            </li>
+          ))}
+        </ul>
         <dl class="stats">
           {sheet.map((row) => (
             <div>

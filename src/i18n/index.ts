@@ -40,11 +40,20 @@ export const ui = {
   theme: { pt: 'Alternar tema claro/escuro', en: 'Toggle light/dark theme' },
 
   sheet: {
-    position: { pt: 'Atuação', en: 'Position' },
-    degree: { pt: 'Formação', en: 'Degree' },
-    research: { pt: 'Pesquisa', en: 'Research' },
-    output: { pt: 'Produção', en: 'Output' },
-    publications: { pt: 'publicações', en: 'publications' },
+    label: { pt: 'Ficha de personagem', en: 'Character sheet' },
+    level: { pt: 'Nv.', en: 'Lv.' },
+    levelHint: {
+      pt: 'Nível: anos de atuação profissional, desde 2017',
+      en: 'Level: years of professional activity, since 2017',
+    },
+    class: { pt: 'Classe', en: 'Class' },
+    guild: { pt: 'Guilda', en: 'Guild' },
+    title: { pt: 'Título', en: 'Title' },
+    quest: { pt: 'Missão', en: 'Quest' },
+    publications: { pt: 'Publicações', en: 'Publications' },
+    journals: { pt: 'Em periódicos', en: 'Journal papers' },
+    projects: { pt: 'Projetos', en: 'Projects' },
+    years: { pt: 'Anos de pesquisa', en: 'Years in research' },
   },
 
   now: { pt: 'Agora', en: 'Now' },

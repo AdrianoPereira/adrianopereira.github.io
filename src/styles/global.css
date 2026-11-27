@@ -477,24 +477,106 @@ button {
   }
 }
 
-/* Ficha do topo: retrato emoldurado e um resumo em linhas. */
+/* Ficha do topo: uma carta de personagem de RPG. */
 .sheet {
+  --gem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z' fill='%23b08a2e'/%3E%3C/svg%3E");
+  position: relative;
   width: 100%;
-  max-width: 21rem;
+  max-width: 21.5rem;
   justify-self: end;
-  padding: 0.7rem;
-  background: var(--paper-2);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
+  padding: 1.05rem 1rem 0.85rem;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  /* Pedras nos quatro cantos, sobre o papel da carta. */
+  background:
+    var(--gem) left 0.3rem top 0.3rem / 0.5rem 0.5rem no-repeat,
+    var(--gem) right 0.3rem top 0.3rem / 0.5rem 0.5rem no-repeat,
+    var(--gem) left 0.3rem bottom 0.3rem / 0.5rem 0.5rem no-repeat,
+    var(--gem) right 0.3rem bottom 0.3rem / 0.5rem 0.5rem no-repeat,
+    linear-gradient(160deg, var(--paper), var(--paper-2) 70%);
   box-shadow:
-    var(--frame),
-    0 1.6rem 2.4rem -1.8rem rgb(0 0 0 / 0.5);
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px var(--rule),
+    0 1.8rem 2.6rem -1.8rem rgb(0 0 0 / 0.55);
+  transition:
+    translate 0.4s var(--ease),
+    rotate 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.sheet:hover {
+  translate: 0 -5px;
+  rotate: -0.6deg;
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px var(--rule),
+    0 2.4rem 3rem -1.8rem rgb(0 0 0 / 0.6);
+}
+
+/* Faixa do nome e brasão do nível. */
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.15rem 0.7rem;
+}
+
+.card-head strong {
+  display: block;
+  font-family: var(--title);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.card-head p > span {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.card-head .level {
+  flex: none;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 2.7rem;
+  height: 3.1rem;
+  padding-bottom: 0.35rem;
+  background: var(--hot);
+  color: var(--paper);
+  /* Escudo */
+  clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
+  cursor: help;
+}
+
+.card-head .level > span {
+  margin: 0;
+  font-family: var(--title);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.card-head .level b {
+  font-family: var(--title);
+  font-size: 1.25rem;
+  line-height: 1;
 }
 
 .portrait {
   position: relative;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--rule);
   overflow: hidden;
 }
 
@@ -528,17 +610,53 @@ button {
   border-top: 0;
 }
 
+/* Atributos: números contados dos dados do site. */
+.attrs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-top: 0.95rem;
+}
+
+.attrs li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.45rem 0.2rem 0.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  text-align: center;
+}
+
+.attrs b {
+  font-family: var(--title);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--hot);
+}
+
+.attrs span {
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
 .stats {
-  margin: 0;
-  padding: 0.5rem 0.55rem 0.2rem;
+  margin: 0.5rem 0 0;
+  padding: 0 0.15rem;
 }
 
 .stats div {
   display: grid;
-  grid-template-columns: 5.6rem minmax(0, 1fr);
+  grid-template-columns: 4.4rem minmax(0, 1fr);
   gap: 0.75rem;
   align-items: baseline;
-  padding-block: 0.5rem;
+  padding-block: 0.42rem;
 }
 
 .stats div + div {
@@ -551,11 +669,11 @@ button {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--muted);
+  color: var(--gold);
 }
 
 .stats dd {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1.35;
 }
 
