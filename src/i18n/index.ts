@@ -89,6 +89,11 @@ export const ui = {
     past: { pt: 'Cursos de extensão e minicursos', en: 'Short courses and workshops' },
     material: { pt: 'Material e plano de aulas', en: 'Materials and schedule' },
     draft: { pt: 'rascunho', en: 'draft' },
+    status: {
+      upcoming: { pt: 'em breve', en: 'upcoming' },
+      ongoing: { pt: 'em andamento', en: 'ongoing' },
+      finished: { pt: 'concluída', en: 'completed' },
+    },
     with: { pt: 'com', en: 'with' },
     back: { pt: 'Voltar para Ensino', en: 'Back to Teaching' },
     onlyPt: {

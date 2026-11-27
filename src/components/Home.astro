@@ -267,12 +267,18 @@ const talkDate = (iso: string) => {
       <>
         <h3 class="sub">{ui.teaching.current[lang]}</h3>
         <ul class="courses">
-          {courses.map(({ slug, entry }) => (
+          {courses.map(({ slug, entry, status }) => (
             <li>
               <article class="course">
                 <p class="mono">
-                  <span>{entry.data.term}{entry.data.code && ` · ${entry.data.code}`}</span>
-                  {entry.data.draft && <span class="tag on">{ui.teaching.draft[lang]}</span>}
+                  <span>{entry.data.term}</span>
+                  {entry.data.draft ? (
+                    <span class="tag on">{ui.teaching.draft[lang]}</span>
+                  ) : (
+                    <span class:list={['tag', { on: status === 'ongoing', soon: status === 'upcoming', done: status === 'finished' }]}>
+                      {ui.teaching.status[status][lang]}
+                    </span>
+                  )}
                 </p>
                 <h4>
                   <a href={paths.course[lang](slug)}>{entry.data.title}</a>

@@ -33,6 +33,11 @@ const contentLang = course.translated ? undefined : htmlLang.pt;
             {data.program && ` · ${data.program}`}
             {data.draft && ` · ${ui.teaching.draft[lang]}`}
           </p>
+          <p class="course-status">
+            <span class:list={['tag', { on: course.status === 'ongoing', soon: course.status === 'upcoming', done: course.status === 'finished' }]}>
+              {ui.teaching.status[course.status][lang]}
+            </span>
+          </p>
           <h1>{data.title}</h1>
           <p class="summary">{data.summary}</p>
         </header>

@@ -37,7 +37,8 @@ Títulos de publicações ficam no idioma original.
 
 ## Adicionando uma disciplina
 
-1. Copie `src/content/teaching/pt/exemplo-disciplina.md` para um novo arquivo na mesma pasta.
+1. Copie `src/content/teaching/pt/_modelo-disciplina.md` para um novo arquivo na mesma pasta.
+   O novo nome não pode começar com `_` (arquivos com `_` são ignorados, como o modelo).
    O nome do arquivo vira o endereço: `banco-de-dados.md` → `/ensino/banco-de-dados/`.
 2. Preencha o cabeçalho (título, resumo, semestre, tópicos, links) e escreva o restante em
    Markdown: ementa, avaliação, cronograma, materiais.
@@ -47,6 +48,12 @@ Títulos de publicações ficam no idioma original.
 
 As disciplinas aparecem na seção Ensino ordenadas pelo campo `term` (semestre), da mais
 recente para a mais antiga.
+
+Cada cartão mostra a situação da disciplina: **em breve**, **em andamento** ou **concluída**.
+Ela é calculada a partir do semestre (`2026.2` = agosto a dezembro; `2026.1` = fevereiro a
+meados de julho) na data em que o site é gerado, então muda no primeiro deploy depois da
+virada do semestre. Para fixar manualmente, adicione ao cabeçalho `status: upcoming`,
+`status: ongoing` ou `status: finished`.
 
 ## Adicionando uma palestra
 

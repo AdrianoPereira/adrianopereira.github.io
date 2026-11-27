@@ -1026,6 +1026,31 @@ button {
   vertical-align: 0.1em;
 }
 
+/* Situação: "em breve" (losango vazado) e "concluída" (marca de conferido). */
+.tag.soon {
+  color: var(--gold);
+}
+
+.tag.soon::before {
+  content: '';
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.6em;
+  border: 1px solid currentColor;
+  rotate: 45deg;
+  vertical-align: 0.1em;
+}
+
+.tag.done::before {
+  content: '✓';
+  margin-right: 0.45em;
+}
+
+.course-status {
+  margin-top: 0.6rem;
+}
+
 .reviewing {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
