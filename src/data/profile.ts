@@ -42,7 +42,7 @@ export const now: { since?: string; where: L10n; role: L10n; text: L10n }[] = [
   {
     since: '2026',
     where: { pt: 'Universidade Presbiteriana Mackenzie', en: 'Mackenzie Presbyterian University' },
-    role: { pt: 'Professor Assistente Doutor I', en: 'Assistant Professor (Professor Assistente Doutor I)' },
+    role: { pt: 'Professor Assistente Doutor I', en: 'Assistant Professor, PhD Level I' },
     text: {
       pt: 'Docente da Faculdade de Computação e Informática (FCI), campus Alphaville, nos cursos de Ciência da Computação, Sistemas de Informação e Análise e Desenvolvimento de Sistemas.',
       en: 'Faculty member at the School of Computing and Informatics (FCI), Alphaville campus, in the Computer Science, Information Systems, and Systems Analysis and Development programs.',
