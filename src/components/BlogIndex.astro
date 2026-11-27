@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from './PostList.astro';
+import { paths, ui, type Lang } from '../i18n';
+import { getPosts } from '../data/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const posts = await getPosts(lang);
+---
+
+<Base lang={lang} title="Blog" description={ui.blog.lead[lang]} alternates={paths.blog} noindex={posts.length === 0}>
+  <section class="course-page">
+    <div class="wrap">
+      <a class="back" href={paths.home[lang]}>← {ui.blog.home[lang]}</a>
+      <header>
+        <h1>Blog</h1>
+        <p class="summary">{ui.blog.lead[lang]}</p>
+      </header>
+      <div class="md">
+        {posts.length > 0 ? <PostList lang={lang} posts={posts} /> : <p class="muted">{ui.blog.empty[lang]}</p>}
+      </div>
+    </div>
+  </section>
+</Base>

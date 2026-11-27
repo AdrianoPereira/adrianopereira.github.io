@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Section from './Section.astro';
+import PostList from './PostList.astro';
 import photo from '../assets/profile.jpg';
 
 import { htmlLang, paths, t, ui, type Lang } from '../i18n';
@@ -12,6 +13,7 @@ import { education, experience } from '../data/path';
 import { workshops } from '../data/workshops';
 import { talks } from '../data/talks';
 import { getCourses } from '../data/courses';
+import { getPosts } from '../data/posts';
 import { roman } from '../data/sigils';
 
 interface Props {
@@ -20,6 +22,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const courses = await getCourses(lang);
+const posts = await getPosts(lang);
 
 const titles = {
   about: { pt: 'Apresentação', en: 'Profile' },
@@ -27,6 +30,7 @@ const titles = {
   publications: { pt: 'Produção bibliográfica', en: 'Publications' },
   teaching: { pt: 'Disciplinas e cursos', en: 'Courses and short courses' },
   talks: { pt: 'Palestras e apresentações', en: 'Talks and presentations' },
+  blog: { pt: 'Notas e artigos', en: 'Notes and articles' },
   path: { pt: 'Formação e experiência', en: 'Education and experience' },
   contact: { pt: 'Entre em contato', en: 'Get in touch' },
 };
@@ -69,8 +73,8 @@ const sheet = [
   },
 ];
 
-// Numeração das seções: Palestras só entra quando há itens.
-const order = ['about', 'research', 'publications', 'teaching', ...(talks.length ? ['talks'] : []), 'path', 'contact'];
+// Numeração das seções: Palestras e Blog só entram quando há itens.
+const order = ['about', 'research', 'publications', 'teaching', ...(talks.length ? ['talks'] : []), ...(posts.length ? ['blog'] : []), 'path', 'contact'];
 const num = (id: string) => roman(order.indexOf(id) + 1);
 
 // Publicações agrupadas por ano, do mais recente para o mais antigo.
@@ -326,6 +330,15 @@ const talkDate = (iso: string) => {
           );
         })}
       </ul>
+    </Section>
+  )}
+
+  {posts.length > 0 && (
+    <Section id="blog" number={num('blog')} label={ui.nav.blog[lang]} title={titles.blog[lang]}>
+      <PostList lang={lang} posts={posts.slice(0, 3)} level="h4" />
+      <p class="more">
+        <a href={paths.blog[lang]}>{ui.blog.all[lang]} →</a>
+      </p>
     </Section>
   )}
 

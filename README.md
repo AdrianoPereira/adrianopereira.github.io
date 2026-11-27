@@ -28,6 +28,7 @@ npm run preview   # serve o build final
 | Cursos de extensão e minicursos         | `src/data/workshops.ts`          |
 | Palestras e apresentações               | `src/data/talks.ts`              |
 | Disciplinas (uma página para cada)      | `src/content/teaching/`          |
+| Posts do blog (uma página para cada)    | `src/content/blog/`              |
 | Rótulos da interface (menu, botões)     | `src/i18n/index.ts`              |
 | Cores, tipografia e layout              | `src/styles/global.css`          |
 
@@ -53,6 +54,18 @@ Acrescente um item em `src/data/talks.ts` (data, título, tipo, evento, local e,
 links para slides, vídeo e página do evento). A seção Palestras e o item do menu aparecem
 automaticamente quando existe ao menos uma palestra publicada; o exemplo que vem no arquivo
 está marcado com `draft: true` e só aparece em `npm run dev`.
+
+## Adicionando um post no blog
+
+1. Copie `src/content/blog/pt/exemplo-post.md` para um novo arquivo na mesma pasta.
+   O nome do arquivo vira o endereço: `meu-post.md` → `/blog/meu-post/`.
+2. Preencha o cabeçalho (título, resumo, data, tags) e escreva o texto em Markdown.
+3. Remova a linha `draft: true` para publicar. Rascunhos só aparecem em `npm run dev`.
+4. Opcional: crie `src/content/blog/en/<mesmo-nome>.md` com a versão em inglês.
+   Sem ela, a página em inglês mostra o texto em português com um aviso.
+
+A seção Blog da página inicial (com os três posts mais recentes) e o item do menu aparecem
+quando existe ao menos um post publicado. A lista completa fica em `/blog/`.
 
 ## Adicionando uma publicação
 

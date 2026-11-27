@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { htmlLang, paths, ui, type Lang } from '../i18n';
+import { isoDate, postDate, type Post } from '../data/posts';
+
+interface Props {
+  lang: Lang;
+  post: Post;
+}
+
+const { lang, post } = Astro.props;
+const { data } = post.entry;
+const { Content } = await render(post.entry);
+
+const alternates = { pt: paths.post.pt(post.slug), en: paths.post.en(post.slug) };
+// Na página em inglês sem tradução, o conteúdo é marcado como português.
+const contentLang = post.translated ? undefined : htmlLang.pt;
+---
+
+<Base lang={lang} title={data.title} description={data.summary} alternates={alternates} noindex={data.draft || !post.translated}>
+  <article class="course-page">
+    <div class="wrap">
+      <a class="back" href={paths.blog[lang]}>← {ui.blog.back[lang]}</a>
+
+      {!post.translated && <p class="notice">{ui.blog.onlyPt[lang]}</p>}
+
+      <div lang={contentLang}>
+        <header>
+          <p class="mono meta">
+            <b><time datetime={isoDate(data.date)}>{postDate(data.date, lang)}</time></b>
+            {data.tags.length > 0 && ` · ${data.tags.join(' · ')}`}
+            {data.draft && ` · ${ui.teaching.draft[lang]}`}
+          </p>
+          <h1>{data.title}</h1>
+          <p class="summary">{data.summary}</p>
+        </header>
+
+        <div class="md">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    // Links externos escritos no Markdown do post abrem em nova aba.
+    document.querySelectorAll<HTMLAnchorElement>('.md a[href^="http"]').forEach((a) => {
+      if (a.host !== location.host) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  </script>
+</Base>

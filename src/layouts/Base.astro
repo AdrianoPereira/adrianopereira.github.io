@@ -12,6 +12,7 @@ import '../styles/global.css';
 import { htmlLang, paths, ui, type Lang } from '../i18n';
 import { profile } from '../data/profile';
 import { talks } from '../data/talks';
+import { getPosts } from '../data/posts';
 
 interface Props {
   lang: Lang;
@@ -25,6 +26,7 @@ interface Props {
 const { lang, title, description = profile.description[lang], alternates, noindex = false } = Astro.props;
 
 const home = paths.home[lang];
+const hasPosts = (await getPosts(lang)).length > 0;
 const abs = (path: string) => new URL(path, Astro.site).href;
 const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role[lang]}`;
 const dbz = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -35,6 +37,7 @@ const nav = [
   ['publications', ui.nav.publications],
   ['teaching', ui.nav.teaching],
   ...(talks.length ? ([['talks', ui.nav.talks]] as const) : []),
+  ...(hasPosts ? ([['blog', ui.nav.blog]] as const) : []),
   ['path', ui.nav.path],
   ['contact', ui.nav.contact],
 ] as const;
@@ -186,7 +189,7 @@ const person = {
 
       // Entrada suave dos blocos conforme entram na tela.
       const targets = document.querySelectorAll<HTMLElement>(
-        '.section-label, .section h2, .section-body > :not(.year):not(ul):not(.path):not(.about), .about > *, .now li, .chips li, .projects > li, .reviewing li, .year > h3, .pub, .course, .rows > li, .talk, .timeline > li, .course-page header, .course-facts, .md > *',
+        '.section-label, .section h2, .section-body > :not(.year):not(ul):not(.path):not(.about), .about > *, .now li, .chips li, .projects > li, .reviewing li, .year > h3, .pub, .course, .rows > li, .talk, .post-row, .timeline > li, .course-page header, .course-facts, .md > *',
       );
       if (targets.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const reveal = new IntersectionObserver(

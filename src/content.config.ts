@@ -24,4 +24,20 @@ const teaching = defineCollection({
   }),
 });
 
-export const collections = { teaching };
+/**
+ * Blog. Um arquivo Markdown por post e por idioma, com a mesma regra das disciplinas:
+ *   src/content/blog/pt/<slug>.md   (obrigatório)
+ *   src/content/blog/en/<slug>.md   (opcional)
+ */
+const blog = defineCollection({
+  loader: glob({ pattern: '{pt,en}/[^_]*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(), // ex.: 2026-11-27
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false), // rascunhos só aparecem em `npm run dev`
+  }),
+});
+
+export const collections = { teaching, blog };

@@ -1357,6 +1357,75 @@ button {
   }
 }
 
+/* Blog */
+.md .posts,
+.posts {
+  padding: 0;
+  list-style: none;
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 1.4rem 1rem;
+  margin-inline: -1rem;
+  border-top: 1px solid var(--rule);
+  border-radius: var(--radius);
+  transition: background 0.3s;
+}
+
+.md .post-row + .post-row {
+  margin-top: 0;
+}
+
+.post-row:hover {
+  background: var(--paper-2);
+}
+
+.post-row:hover,
+.post-row:hover + .post-row {
+  border-top-color: transparent;
+}
+
+.post-row time {
+  padding-top: 0.3rem;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.posts .post-row h3,
+.posts .post-row h4 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.post-row h3 a,
+.post-row h4 a {
+  text-decoration: none;
+}
+
+.post-row p {
+  margin-top: 0.45rem;
+  max-width: 44rem;
+  color: var(--muted);
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+@media (max-width: 34rem) {
+  .post-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Contato */
 .email {
   display: inline-block;

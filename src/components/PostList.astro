@@ -1,0 +1,33 @@
+---
+import { paths, ui, type Lang } from '../i18n';
+import { isoDate, postDate, type Post } from '../data/posts';
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+  /** Nível do título de cada post (h3 na página do blog, h4 dentro da seção da home). */
+  level?: 'h3' | 'h4';
+}
+
+const { lang, posts, level: Title = 'h3' } = Astro.props;
+---
+
+<ul class="posts">
+  {posts.map(({ slug, entry }) => (
+    <li class="post-row">
+      <time class="mono" datetime={isoDate(entry.data.date)}>{postDate(entry.data.date, lang)}</time>
+      <div>
+        <Title>
+          <a href={paths.post[lang](slug)}>{entry.data.title}</a>
+        </Title>
+        <p>{entry.data.summary}</p>
+        {(entry.data.tags.length > 0 || entry.data.draft) && (
+          <p class="post-tags">
+            {entry.data.draft && <span class="tag on">{ui.teaching.draft[lang]}</span>}
+            {entry.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </p>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>

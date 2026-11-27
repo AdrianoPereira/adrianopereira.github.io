@@ -16,6 +16,11 @@ export const paths = {
     pt: (slug: string) => `/ensino/${slug}/`,
     en: (slug: string) => `/en/teaching/${slug}/`,
   },
+  blog: { pt: '/blog/', en: '/en/blog/' },
+  post: {
+    pt: (slug: string) => `/blog/${slug}/`,
+    en: (slug: string) => `/en/blog/${slug}/`,
+  },
 } as const;
 
 export const ui = {
@@ -26,6 +31,7 @@ export const ui = {
     publications: { pt: 'Publicações', en: 'Publications' },
     teaching: { pt: 'Ensino', en: 'Teaching' },
     talks: { pt: 'Palestras', en: 'Talks' },
+    blog: { pt: 'Blog', en: 'Blog' },
     path: { pt: 'Trajetória', en: 'Background' },
     contact: { pt: 'Contato', en: 'Contact' },
   },
@@ -88,6 +94,18 @@ export const ui = {
     slides: { pt: 'Slides', en: 'Slides' },
     video: { pt: 'Vídeo', en: 'Video' },
     page: { pt: 'Página do evento', en: 'Event page' },
+  },
+
+  blog: {
+    lead: {
+      pt: 'Notas sobre pesquisa, ensino e computação.',
+      en: 'Notes on research, teaching, and computing.',
+    },
+    all: { pt: 'Todos os posts', en: 'All posts' },
+    back: { pt: 'Voltar para o Blog', en: 'Back to the Blog' },
+    home: { pt: 'Ir para o início', en: 'Go to the homepage' },
+    empty: { pt: 'Ainda não há posts publicados.', en: 'No posts published yet.' },
+    onlyPt: { pt: '', en: 'This post is only available in Portuguese for now.' },
   },
 
   path: {
