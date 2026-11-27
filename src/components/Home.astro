@@ -13,6 +13,7 @@ import { education, experience } from '../data/path';
 import { workshops } from '../data/workshops';
 import { talks } from '../data/talks';
 import { getCourses } from '../data/courses';
+import { roman } from '../data/sigils';
 
 interface Props {
   lang: Lang;
@@ -48,7 +49,7 @@ const contactLead = {
 
 // Numeração das seções: Palestras só entra quando há itens.
 const order = ['about', 'research', 'publications', 'teaching', ...(talks.length ? ['talks'] : []), 'path', 'contact'];
-const num = (id: string) => String(order.indexOf(id) + 1).padStart(2, '0');
+const num = (id: string) => roman(order.indexOf(id) + 1);
 
 // Publicações agrupadas por ano, do mais recente para o mais antigo.
 const types: PubType[] = ['journal', 'chapter', 'conference', 'abstract'];

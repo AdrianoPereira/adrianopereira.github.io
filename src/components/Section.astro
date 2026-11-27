@@ -1,4 +1,6 @@
 ---
+import { sigils, sigilPath, type SigilName } from '../data/sigils';
+
 interface Props {
   id: string;
   number: string;
@@ -7,11 +9,22 @@ interface Props {
 }
 
 const { id, number, label, title } = Astro.props;
+const sigil = id in sigils ? sigilPath(id as SigilName) : null;
 ---
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <div class="wrap">
-    <p class="section-label"><b>{number}</b>{label}</p>
+    <p class="section-label">
+      <b>{number}</b>
+      <span>
+        {sigil && (
+          <svg class="sigil" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+            <path d={sigil} fill="currentColor" />
+          </svg>
+        )}
+        {label}
+      </span>
+    </p>
     <div>
       <h2 id={`${id}-title`}>{title}</h2>
       <div class="section-body">

@@ -1,18 +1,21 @@
 /* ------------------------------------------------------------------
    Tokens
-   Papel e tinta no claro; tela de radar à noite no escuro.
+   Pergaminho e tinta no claro; tela de radar à noite no escuro.
+   A camada "jogo medieval" é discreta: numerais romanos, ícones em pixel
+   art, molduras duplas, losangos e ameias. --gold é a cor dos ornamentos.
    A escala --dbz-* é a paleta de refletividade usada no radar do topo
    e na régua de cores do rodapé.
 ------------------------------------------------------------------- */
 :root {
-  --paper: #f3f0e8;
-  --paper-2: #e9e5d9;
-  --ink: #15212b;
-  --muted: #55616b;
-  --rule: #cdc7b8;
+  --paper: #f2ecdd;
+  --paper-2: #e8dfca;
+  --ink: #1b2026;
+  --muted: #595c5a;
+  --rule: #cdc1a6;
   --accent: #0a6658;
-  --hot: #ad3b0d;
-  --mark: #f6dc6b;
+  --hot: #9a2f1c;
+  --gold: #94701c;
+  --mark: #f1d77a;
 
   --scope: #0d1519;
   --dbz-1: #1d4f5c;
@@ -24,6 +27,7 @@
   --dbz-7: #d42a2a;
   --dbz-8: #c13fb0;
 
+  --title: 'Cinzel', 'Bricolage Grotesque Variable', Georgia, serif;
   --display: 'Bricolage Grotesque Variable', 'IBM Plex Sans', system-ui, sans-serif;
   --body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -31,8 +35,10 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --max: 76rem;
   --label-col: 11rem;
-  --radius: 14px;
+  --radius: 10px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Moldura dupla dos cartões, como painéis de interface de jogo. */
+  --frame: inset 0 0 0 4px var(--paper-2), inset 0 0 0 5px var(--rule);
 
   color-scheme: light;
 }
@@ -45,6 +51,7 @@
   --rule: #26353d;
   --accent: #62d1b6;
   --hot: #ff9257;
+  --gold: #d2a94a;
   --mark: #5b4a0c;
   --scope: #070c0f;
   color-scheme: dark;
@@ -60,6 +67,7 @@
     --rule: #26353d;
     --accent: #62d1b6;
     --hot: #ff9257;
+    --gold: #d2a94a;
     --mark: #5b4a0c;
     --scope: #070c0f;
     color-scheme: dark;
@@ -85,6 +93,8 @@ html {
 body {
   margin: 0;
   background: var(--paper);
+  /* Grão de pergaminho: ruído bem leve, igual nos dois temas. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   color: var(--ink);
   font-family: var(--body);
   font-size: 1.0625rem;
@@ -212,7 +222,7 @@ button {
   position: fixed;
   inset: 0 0 auto;
   z-index: 30;
-  height: 3px;
+  height: 4px;
   background: linear-gradient(
     to right,
     var(--dbz-2),
@@ -223,8 +233,9 @@ button {
     var(--dbz-7),
     var(--dbz-8)
   );
-  transform: scaleX(var(--p, 0));
-  transform-origin: left;
+  /* Segmentada, como uma barra de experiência. */
+  mask-image: repeating-linear-gradient(to right, #000 0 calc(5% - 2px), transparent calc(5% - 2px) 5%);
+  clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0);
 }
 
 .site-header .wrap {
@@ -236,10 +247,10 @@ button {
 }
 
 .brand {
-  font-family: var(--display);
+  font-family: var(--title);
   font-weight: 700;
-  font-size: 1.0625rem;
-  letter-spacing: -0.01em;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -481,6 +492,19 @@ button {
   position: relative;
 }
 
+/* Marcas de bússola em volta do visor, a cada 15°. */
+.radar-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0.1rem;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from -1deg, var(--gold) 0 2deg, transparent 2deg 90deg),
+    repeating-conic-gradient(from -0.4deg, var(--muted) 0 0.8deg, transparent 0.8deg 15deg);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 0.42rem), #000 calc(100% - 0.4rem));
+  pointer-events: none;
+}
+
 .ping {
   position: absolute;
   inset: 0.6rem;
@@ -614,6 +638,7 @@ button {
   background: var(--paper-2);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
+  box-shadow: var(--frame);
   transition:
     translate 0.3s var(--ease),
     box-shadow 0.3s var(--ease),
@@ -623,7 +648,9 @@ button {
 .now li:hover {
   translate: 0 -4px;
   border-color: var(--hot);
-  box-shadow: 0 1.2rem 2rem -1.4rem rgb(0 0 0 / 0.45);
+  box-shadow:
+    var(--frame),
+    0 1.2rem 2rem -1.4rem rgb(0 0 0 / 0.45);
 }
 
 .now .mono {
@@ -692,9 +719,26 @@ button {
    Seções
 ------------------------------------------------------------------- */
 .section {
-  padding-block: clamp(3rem, 7vw, 5.5rem);
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
 }
 
+/* Divisor: duas linhas e um losango no meio. */
+.section::before {
+  content: '';
+  display: block;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--max) - 2 * var(--gutter));
+  height: 0.6rem;
+  margin: 0 auto clamp(3rem, 7vw, 5.5rem);
+  background:
+    linear-gradient(var(--rule), var(--rule)) left center / calc(50% - 0.9rem) 1px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) right center / calc(50% - 0.9rem) 1px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z' fill='%23b08a2e'/%3E%3C/svg%3E") center / 0.6rem 0.6rem no-repeat;
+}
+
+.section::after {
+  content: none;
+}
 
 .section > .wrap {
   display: grid;
@@ -713,14 +757,27 @@ button {
 
 .section-label b {
   display: block;
-  margin-bottom: 0.2rem;
-  font-family: var(--display);
-  font-size: 3.25rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--title);
+  font-size: 2.75rem;
   font-weight: 700;
   line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--hot);
+  letter-spacing: 0.01em;
+  color: var(--hot);
+}
+
+.section-label span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+}
+
+.sigil {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--gold);
+  image-rendering: pixelated;
 }
 
 .section h2 {
@@ -733,13 +790,25 @@ button {
 }
 
 .section h3.sub {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
   margin: 3rem 0 1rem;
-  font-family: var(--mono);
+  font-family: var(--title);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   color: var(--muted);
+}
+
+.section h3.sub::before {
+  content: '';
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  rotate: 45deg;
+  background: var(--gold);
 }
 
 .section-body {
@@ -755,11 +824,15 @@ button {
     position: static;
   }
 
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75ch;
+  }
+
   .section-label b {
-    display: inline;
-    margin-right: 0.5ch;
+    margin: 0;
     font-size: 1.5rem;
-    -webkit-text-stroke-width: 1px;
   }
 }
 
@@ -777,6 +850,17 @@ button {
 
 .about .prose {
   max-width: 40rem;
+}
+
+/* Capitular, como nos manuscritos. */
+.about .prose p:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--title);
+  font-size: 3.5em;
+  font-weight: 700;
+  line-height: 0.82;
+  color: var(--hot);
 }
 
 .snapshot {
@@ -836,10 +920,21 @@ button {
   gap: 0.45rem;
 }
 
+.chips li::before {
+  content: '';
+  display: inline-block;
+  width: 0.38em;
+  height: 0.38em;
+  margin-right: 0.55em;
+  rotate: 45deg;
+  background: var(--gold);
+  vertical-align: 0.18em;
+}
+
 .chips li {
-  padding: 0.25rem 0.7rem;
+  padding: 0.25rem 0.75rem;
   border: 1px solid var(--rule);
-  border-radius: 99px;
+  border-radius: 6px;
   font-size: 0.875rem;
   transition:
     background 0.2s,
@@ -1083,6 +1178,7 @@ button {
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--paper-2);
+  box-shadow: var(--frame);
   overflow: hidden;
   transition:
     border-color 0.3s,
@@ -1104,7 +1200,9 @@ button {
 .course:hover {
   border-color: var(--hot);
   translate: 0 -4px;
-  box-shadow: 0 1.2rem 2rem -1.4rem rgb(0 0 0 / 0.45);
+  box-shadow:
+    var(--frame),
+    0 1.2rem 2rem -1.4rem rgb(0 0 0 / 0.45);
 }
 
 .course:hover::before {
@@ -1213,7 +1311,8 @@ button {
   width: 0.8rem;
   height: 0.8rem;
   border: 2px solid var(--ink);
-  border-radius: 50%;
+  border-radius: 2px;
+  rotate: 45deg;
   background: var(--paper);
   transition:
     background 0.2s,
@@ -1275,6 +1374,7 @@ button {
   background: var(--paper-2);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
+  box-shadow: var(--frame);
   transition:
     translate 0.3s var(--ease),
     border-color 0.3s;
@@ -1378,7 +1478,18 @@ button {
    Rodapé
 ------------------------------------------------------------------- */
 .site-footer {
-  border-top: 1px solid var(--rule);
+  margin-top: 1rem;
+}
+
+/* Ameias de muralha no topo do rodapé. */
+.site-footer::before {
+  content: '';
+  display: block;
+  height: 0.9rem;
+  --stone: color-mix(in srgb, var(--ink) 22%, var(--paper));
+  background:
+    linear-gradient(var(--stone), var(--stone)) bottom / 100% 45% no-repeat,
+    repeating-linear-gradient(to right, var(--stone) 0 0.9rem, transparent 0.9rem 1.8rem);
 }
 
 .site-footer .strip {
