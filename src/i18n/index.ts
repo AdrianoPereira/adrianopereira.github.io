@@ -138,9 +138,7 @@ export const ui = {
   contact: {
     email: { pt: 'E-mail', en: 'Email' },
     academic: { pt: 'Acadêmico', en: 'Academic' },
-    personal: { pt: 'Pessoal', en: 'Personal' },
-    academicHint: { pt: 'Disciplinas, orientações e assuntos do Mackenzie', en: 'Courses, advising, and Mackenzie matters' },
-    personalHint: { pt: 'Pesquisa, colaborações e outros assuntos', en: 'Research, collaborations, and other matters' },
+    academicHint: { pt: 'Pesquisa, colaborações e disciplinas', en: 'Research, collaborations, and courses' },
     write: { pt: 'Escrever', en: 'Write' },
     copy: { pt: 'Copiar', en: 'Copy' },
     copied: { pt: 'Copiado', en: 'Copied' },
