@@ -77,8 +77,8 @@ export const about: { paragraphs: L10n[]; aside: L10n; photoAlt: L10n } = {
       en: 'My research addresses deep learning modeling applied to severe weather events, with an emphasis on precipitation and lightning nowcasting. In my master’s, I used neural networks to forecast cloud-to-ground lightning from radar data in the Amazon. In my PhD, I investigated heterogeneous data integration, operational evaluation, and model generalization strategies.',
     },
     {
-      pt: 'Tenho experiência em modelagem e desenvolvimento de software, bancos de dados relacionais e não relacionais, engenharia e ciência de dados, e no desenvolvimento de modelos de aprendizado de máquina e aprendizado profundo em ambientes de computação de alto desempenho. Na indústria, atuei como engenheiro de machine learning e cientista de dados.',
-      en: 'I have experience in software design and development, relational and non-relational databases, data engineering and data science, and in developing machine learning and deep learning models in high-performance computing environments. In industry, I have worked as a machine learning engineer and data scientist.',
+      pt: 'Programo desde 2014 e tenho experiência em modelagem e desenvolvimento de software, bancos de dados relacionais e não relacionais, engenharia e ciência de dados, e no desenvolvimento de modelos de aprendizado de máquina e aprendizado profundo em ambientes de computação de alto desempenho. Na indústria, atuei como engenheiro de machine learning e cientista de dados.',
+      en: 'I have been programming since 2014 and have experience in software design and development, relational and non-relational databases, data engineering and data science, and in developing machine learning and deep learning models in high-performance computing environments. In industry, I have worked as a machine learning engineer and data scientist.',
     },
   ],
   aside: {

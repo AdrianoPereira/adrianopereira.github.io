@@ -43,8 +43,8 @@ export const ui = {
     label: { pt: 'Ficha de personagem', en: 'Character sheet' },
     level: { pt: 'Nv.', en: 'Lv.' },
     levelHint: {
-      pt: 'Nível: anos de atuação profissional, desde 2017',
-      en: 'Level: years of professional activity, since 2017',
+      pt: 'Nível: anos programando, desde 2014',
+      en: 'Level: years programming, since 2014',
     },
     class: { pt: 'Classe', en: 'Class' },
     guild: { pt: 'Guilda', en: 'Guild' },
