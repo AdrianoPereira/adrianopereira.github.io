@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Section from './Section.astro';
 import PostList from './PostList.astro';
-import photo from '../assets/profile.jpg';
+import photo from '../assets/AdrianoAlmeidaProfilePic.jpeg';
 
 import { htmlLang, paths, t, ui, type Lang } from '../i18n';
 import { profile, now, about } from '../data/profile';
@@ -115,7 +115,7 @@ const talkDate = (iso: string) => {
       </div>
       <figure class="sheet">
         <div class="portrait">
-          <Image src={photo} alt={about.photoAlt[lang]} width={400} height={400} quality={90} loading="eager" />
+          <Image src={photo} alt={about.photoAlt[lang]} width={720} height={720} fit="cover" position="top" quality={85} loading="eager" />
         </div>
         <dl class="stats">
           {sheet.map((row) => (

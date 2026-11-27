@@ -86,7 +86,7 @@ export const about: { paragraphs: L10n[]; aside: L10n; photoAlt: L10n } = {
     en: 'Personal interests: running, science fiction, and board games.',
   },
   photoAlt: {
-    pt: 'Retrato de Adriano P. Almeida, de camiseta azul, em fundo branco.',
-    en: 'Portrait of Adriano P. Almeida wearing a blue T-shirt against a white background.',
+    pt: 'Retrato de Adriano P. Almeida, de camiseta preta, em fundo escuro.',
+    en: 'Portrait of Adriano P. Almeida wearing a black T-shirt against a dark background.',
   },
 };
