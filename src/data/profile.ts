@@ -73,8 +73,8 @@ export const about: { paragraphs: L10n[]; aside: L10n; photoAlt: L10n } = {
       en: 'I hold a PhD (2026) and an MSc (2021) in Applied Computing from the National Institute for Space Research (INPE), Brazil, with an emphasis on Artificial Intelligence, and a BSc in Computing from Centro Universitário Estácio da Amazônia (2018).',
     },
     {
-      pt: 'Minha pesquisa trata da modelagem baseada em aprendizado profundo aplicada a eventos meteorológicos severos, com ênfase em nowcasting de precipitação e de descargas elétricas atmosféricas. No mestrado, utilizei redes neurais para a previsão de descargas nuvem-solo a partir de dados de radar na Amazônia. No doutorado, investiguei a integração de dados heterogêneos, a avaliação operacional e estratégias de generalização dos modelos.',
-      en: 'My research addresses deep learning modeling applied to severe weather events, with an emphasis on precipitation and lightning nowcasting. In my master’s, I used neural networks to forecast cloud-to-ground lightning from radar data in the Amazon. In my PhD, I investigated heterogeneous data integration, operational evaluation, and model generalization strategies.',
+      pt: 'Minha pesquisa trata da modelagem baseada em aprendizado profundo aplicada a eventos meteorológicos severos, com ênfase em nowcasting de precipitação e de descargas elétricas atmosféricas. No mestrado, utilizei redes neurais para a previsão de descargas nuvem-solo a partir de dados de radar na Amazônia. No doutorado, desenvolvi modelos de aprendizado profundo para a previsão imediata de chuva e de raios, e investiguei a integração de dados heterogêneos, a avaliação operacional e estratégias de generalização desses modelos.',
+      en: 'My research addresses deep learning modeling applied to severe weather events, with an emphasis on precipitation and lightning nowcasting. In my master’s, I used neural networks to forecast cloud-to-ground lightning from radar data in the Amazon. In my PhD, I developed deep learning models for rainfall and lightning nowcasting, and investigated heterogeneous data integration, operational evaluation, and generalization strategies for these models.',
     },
     {
       pt: 'Programo desde 2014 e tenho experiência em modelagem e desenvolvimento de software, bancos de dados relacionais e não relacionais, engenharia e ciência de dados, e no desenvolvimento de modelos de aprendizado de máquina e aprendizado profundo em ambientes de computação de alto desempenho. Na indústria, atuei como engenheiro de machine learning e cientista de dados.',
@@ -82,8 +82,8 @@ export const about: { paragraphs: L10n[]; aside: L10n; photoAlt: L10n } = {
     },
   ],
   aside: {
-    pt: 'Interesses pessoais: corrida, ficção científica e jogos de tabuleiro.',
-    en: 'Personal interests: running, science fiction, and board games.',
+    pt: 'Interesses pessoais: basquete, natação, jogos de tabuleiro e astronomia.',
+    en: 'Personal interests: basketball, swimming, board games, and astronomy.',
   },
   photoAlt: {
     pt: 'Retrato de Adriano P. Almeida, de camiseta preta, em fundo escuro.',
