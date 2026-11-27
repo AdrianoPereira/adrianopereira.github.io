@@ -33,18 +33,12 @@ export const ui = {
   switchLang: { pt: 'Read in English', en: 'Ler em português' },
   theme: { pt: 'Alternar tema claro/escuro', en: 'Toggle light/dark theme' },
 
-  radar: {
-    label: {
-      pt: 'Ilustração animada: campo de chuva sintético em uma tela de radar, com marcas de descargas elétricas.',
-      en: 'Animated illustration: a synthetic rain field on a radar scope, with lightning strike marks.',
-    },
-    caption: {
-      pt: 'Campo sintético, gerado no seu navegador. Nenhum dado real.',
-      en: 'Synthetic field, generated in your browser. No real data.',
-    },
-    lead: { pt: 'horizonte', en: 'lead time' },
-    pause: { pt: 'Pausar ou retomar a animação do radar', en: 'Pause or resume the radar animation' },
-    strikes: { pt: 'descargas nuvem-solo', en: 'cloud-to-ground strikes' },
+  sheet: {
+    position: { pt: 'Atuação', en: 'Position' },
+    degree: { pt: 'Formação', en: 'Degree' },
+    research: { pt: 'Pesquisa', en: 'Research' },
+    output: { pt: 'Produção', en: 'Output' },
+    publications: { pt: 'publicações', en: 'publications' },
   },
 
   now: { pt: 'Agora', en: 'Now' },
