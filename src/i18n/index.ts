@@ -139,6 +139,16 @@ export const ui = {
     email: { pt: 'E-mail', en: 'Email' },
     academic: { pt: 'Acadêmico', en: 'Academic' },
     personal: { pt: 'Pessoal', en: 'Personal' },
+    academicHint: { pt: 'Disciplinas, orientações e assuntos do Mackenzie', en: 'Courses, advising, and Mackenzie matters' },
+    personalHint: { pt: 'Pesquisa, colaborações e outros assuntos', en: 'Research, collaborations, and other matters' },
+    write: { pt: 'Escrever', en: 'Write' },
+    copy: { pt: 'Copiar', en: 'Copy' },
+    copied: { pt: 'Copiado', en: 'Copied' },
+    profiles: { pt: 'Perfis', en: 'Profiles' },
+    lattes: { pt: 'Currículo acadêmico', en: 'Academic CV' },
+    orcid: { pt: 'ID de pesquisador', en: 'Researcher ID' },
+    github: { pt: 'Código e projetos', en: 'Code and projects' },
+    linkedin: { pt: 'Perfil profissional', en: 'Professional profile' },
   },
 
   footer: {

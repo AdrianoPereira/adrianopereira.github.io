@@ -1677,18 +1677,61 @@ button {
   }
 }
 
-/* Contato */
-.emails {
+/* Contato: duas cartas (e-mails) e os perfis. */
+.mailbox {
   display: grid;
-  gap: 1.25rem;
-  margin-top: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
 }
 
-.emails dt {
+.letter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1.4rem 1.2rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--frame);
+  overflow: hidden;
+  transition:
+    translate 0.3s var(--ease),
+    border-color 0.3s,
+    box-shadow 0.3s var(--ease);
+}
+
+/* Aba do envelope, no canto. */
+.letter::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 2.6rem;
+  height: 2.6rem;
+  background: linear-gradient(to bottom left, color-mix(in srgb, var(--gold) 28%, transparent) 50%, transparent 50%);
+  border-top-right-radius: calc(var(--radius) - 5px);
+  pointer-events: none;
+  transition: scale 0.3s var(--ease);
+  transform-origin: top right;
+}
+
+.letter:hover {
+  translate: 0 -4px;
+  border-color: var(--hot);
+  box-shadow:
+    var(--frame),
+    0 1.2rem 2rem -1.4rem rgb(0 0 0 / 0.45);
+}
+
+.letter:hover::after {
+  scale: 1.25;
+}
+
+.letter-kind {
   display: flex;
   align-items: center;
   gap: 0.6em;
-  margin-bottom: 0.2rem;
   font-family: var(--title);
   font-size: 0.75rem;
   font-weight: 700;
@@ -1697,23 +1740,123 @@ button {
   color: var(--muted);
 }
 
-.emails dt::before {
-  content: '';
-  width: 0.4em;
-  height: 0.4em;
-  rotate: 45deg;
-  background: var(--gold);
-}
-
 .email {
-  display: inline-block;
+  margin-top: 0.7rem;
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(1.2rem, 0.6rem + 2.4vw, 2.1rem);
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  font-size: clamp(1.1rem, 0.9rem + 0.7vw, 1.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   overflow-wrap: anywhere;
-  text-decoration-thickness: 0.06em;
+  text-decoration: none;
+}
+
+.letter-hint {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.letter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.letter-actions a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.letter-actions a i {
+  display: inline-block;
+  font-style: normal;
+  transition: translate 0.3s var(--ease);
+}
+
+.letter:hover .letter-actions a i {
+  translate: 0.35rem 0;
+}
+
+.letter-actions button {
+  padding: 0.2rem 0.7rem;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+
+.letter-actions button:hover {
+  border-color: var(--ink);
+}
+
+.letter-actions button.done {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 0.6rem;
+}
+
+.profiles a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    translate 0.2s var(--ease);
+}
+
+.profiles a:hover {
+  background: var(--paper-2);
+  border-color: var(--hot);
+  color: var(--ink);
+  translate: 0 -2px;
+}
+
+.profiles strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+.profiles small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.profiles i {
+  font-style: normal;
+  font-family: var(--mono);
+  color: var(--gold);
+  transition: translate 0.2s var(--ease);
+}
+
+.profiles a:hover i {
+  translate: 2px -2px;
 }
 
 /* ------------------------------------------------------------------

@@ -14,7 +14,7 @@ import { workshops } from '../data/workshops';
 import { talks } from '../data/talks';
 import { getCourses } from '../data/courses';
 import { getPosts } from '../data/posts';
-import { roman } from '../data/sigils';
+import { roman, sigilPath } from '../data/sigils';
 
 interface Props {
   lang: Lang;
@@ -65,6 +65,13 @@ const sheet = [
   { label: ui.sheet.title, value: { pt: 'Doutor em Computação Aplicada · INPE', en: 'PhD in Applied Computing · INPE' } },
   { label: ui.sheet.quest, value: { pt: 'Previsão imediata de tempestades', en: 'Severe storm nowcasting' } },
 ];
+
+// Cartas de contato.
+const mailbox = [
+  { kind: ui.contact.academic, hint: ui.contact.academicHint, address: profile.email },
+  { kind: ui.contact.personal, hint: ui.contact.personalHint, address: profile.personalEmail },
+];
+const envelope = sigilPath('contact');
 
 // Numeração das seções: Palestras e Blog só entram quando há itens.
 const order = ['about', 'research', 'publications', 'teaching', ...(talks.length ? ['talks'] : []), ...(posts.length ? ['blog'] : []), 'path', 'contact'];
@@ -409,20 +416,38 @@ const talkDate = (iso: string) => {
 
   <Section id="contact" number={num('contact')} label={ui.nav.contact[lang]} title={titles.contact[lang]}>
     <p class="lead">{contactLead[lang]}</p>
-    <dl class="emails">
-      <div>
-        <dt>{ui.contact.academic[lang]}</dt>
-        <dd><a class="email" href={`mailto:${profile.email}`}>{profile.email}</a></dd>
-      </div>
-      <div>
-        <dt>{ui.contact.personal[lang]}</dt>
-        <dd><a class="email" href={`mailto:${profile.personalEmail}`}>{profile.personalEmail}</a></dd>
-      </div>
-    </dl>
-    <ul class="links">
+    <ul class="mailbox">
+      {mailbox.map((box) => (
+        <li class="letter">
+          <p class="letter-kind">
+            <svg class="sigil" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+              <path d={envelope} fill="currentColor" />
+            </svg>
+            {box.kind[lang]}
+          </p>
+          <a class="email" href={`mailto:${box.address}`}>{box.address}</a>
+          <p class="letter-hint">{box.hint[lang]}</p>
+          <p class="letter-actions">
+            <a href={`mailto:${box.address}`} aria-hidden="true" tabindex="-1">{ui.contact.write[lang]} <i>→</i></a>
+            <button type="button" data-copy={box.address} data-done={ui.contact.copied[lang]} hidden>
+              {ui.contact.copy[lang]}
+            </button>
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="sub">{ui.contact.profiles[lang]}</h3>
+    <ul class="profiles">
       {profile.links.map((link) => (
         <li>
-          <a href={link.url} target="_blank" rel="me noopener noreferrer">{link.label}</a>
+          <a href={link.url} target="_blank" rel="me noopener noreferrer">
+            <span>
+              <strong>{link.label}</strong>
+              <small>{ui.contact[link.id][lang]}</small>
+            </span>
+            <i aria-hidden="true">↗</i>
+          </a>
         </li>
       ))}
     </ul>
@@ -453,6 +478,25 @@ const talkDate = (iso: string) => {
       new ResizeObserver(update).observe(track);
       update();
     });
+
+    // Botões "Copiar" dos e-mails. Só aparecem se o navegador permitir copiar.
+    if (navigator.clipboard) {
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+        const label = button.textContent;
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy!);
+            button.textContent = button.dataset.done!;
+            button.classList.add('done');
+            setTimeout(() => {
+              button.textContent = label;
+              button.classList.remove('done');
+            }, 1800);
+          } catch {}
+        });
+      });
+    }
 
     // Filtro de publicações. Sem JavaScript, a lista completa continua visível.
     const bar = document.querySelector<HTMLElement>('.filters');

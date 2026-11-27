@@ -189,7 +189,7 @@ const person = {
 
       // Entrada suave dos blocos conforme entram na tela.
       const targets = document.querySelectorAll<HTMLElement>(
-        '.section-label, .section h2, .section-body > :not(.year):not(ul):not(.path):not(.about), .about > *, .now li, .chips li, .projects > li, .reviewing li, .year > h3, .pub, .course, .rows > li, .talk, .post-row, .timeline > li, .course-page header, .course-facts, .md > *',
+        '.section-label, .section h2, .section-body > :not(.year):not(ul):not(.path):not(.about), .about > *, .now li, .chips li, .projects > li, .reviewing li, .year > h3, .pub, .course, .rows > li, .talk, .post-row, .letter, .profiles > li, .timeline > li, .course-page header, .course-facts, .md > *',
       );
       if (targets.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const reveal = new IntersectionObserver(
