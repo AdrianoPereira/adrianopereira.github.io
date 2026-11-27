@@ -6,3 +6,4 @@ dist
 
 # Documentos pessoais usados como fonte de conteúdo (não publicar)
 *.pdf
+ignore/
