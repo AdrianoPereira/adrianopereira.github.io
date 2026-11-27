@@ -6,4 +6,6 @@ dist
 
 # Documentos pessoais usados como fonte de conteúdo (não publicar)
 *.pdf
+# Exceção: os PDFs do currículo, gerados com `npm run cv`, são publicados.
+!public/cv/*.pdf
 ignore/

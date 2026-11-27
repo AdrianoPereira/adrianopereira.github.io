@@ -17,6 +17,8 @@ export const paths = {
     en: (slug: string, term?: string) => `/en/teaching/${slug}/${term ? `${term}/` : ''}`,
   },
   blog: { pt: '/blog/', en: '/en/blog/' },
+  /** PDFs do currículo, gerados com `npm run cv`. */
+  cv: { pt: '/cv/adriano-almeida-cv-pt.pdf', en: '/cv/adriano-almeida-cv-en.pdf' },
   post: {
     pt: (slug: string) => `/blog/${slug}/`,
     en: (slug: string) => `/en/blog/${slug}/`,
@@ -142,6 +144,8 @@ export const ui = {
     write: { pt: 'Escrever', en: 'Write' },
     copy: { pt: 'Copiar', en: 'Copy' },
     copied: { pt: 'Copiado', en: 'Copied' },
+    cv: { pt: 'Currículo (PDF)', en: 'CV (PDF)' },
+    cvDownload: { pt: 'Baixar o currículo em PDF:', en: 'Download the CV as a PDF:' },
     mail: { pt: 'Correio', en: 'Mail' },
     profiles: { pt: 'Perfis', en: 'Profiles' },
     lattes: { pt: 'Currículo', en: 'Academic CV' },

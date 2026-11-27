@@ -118,6 +118,12 @@ const talkDate = (iso: string) => {
               {ui.contact.email[lang]}
             </a>
           </li>
+          <li>
+            <a href={paths.cv[lang]} download>
+              <svg class="brand-icon" viewBox={brands.cv.viewBox} aria-hidden="true"><path d={brands.cv.d} fill="currentColor" /></svg>
+              {ui.contact.cv[lang]}
+            </a>
+          </li>
           {profile.links.map((link) => (
             <li>
               <a href={link.url} target="_blank" rel="me noopener noreferrer">
@@ -473,6 +479,11 @@ const talkDate = (iso: string) => {
         </li>
       ))}
     </ul>
+    <p class="more">
+      {ui.contact.cvDownload[lang]}{' '}
+      <a href={paths.cv.pt} download hreflang="pt-BR">Português</a> ·{' '}
+      <a href={paths.cv.en} download hreflang="en">English</a>
+    </p>
   </Section>
 
   <script>

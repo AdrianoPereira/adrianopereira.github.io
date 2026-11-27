@@ -26,6 +26,11 @@ export const brands: Record<string, BrandIcon> = {
     viewBox: '0 0 512 512',
     d: 'M48 96h416a32 32 0 0 1 32 32v256a32 32 0 0 1-32 32H48a32 32 0 0 1-32-32V128a32 32 0 0 1 32-32zm20 48 188 142 188-142H68zm396 30L270 322a24 24 0 0 1-28 0L48 174v194h416V174z',
   },
+  // Folha com seta para baixo (download do currículo).
+  cv: {
+    viewBox: '0 0 512 512',
+    d: 'M128 32h176l112 112v304a32 32 0 0 1-32 32H128a32 32 0 0 1-32-32V64a32 32 0 0 1 32-32zm8 40v368h240V168h-88V72H136zm100 136h40v92h48l-68 76-68-76h48v-92z',
+  },
   lattes: fromSvg(lattesSvg),
   orcid: fromFa(faOrcid),
   github: fromFa(faGithub),

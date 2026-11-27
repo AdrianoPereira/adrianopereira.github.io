@@ -484,7 +484,7 @@ button {
   color: var(--accent);
 }
 
-.links a:not([href^='mailto:'])::after {
+.links a:not([href^='mailto:']):not([download])::after {
   content: ' ↗' / '';
   color: var(--muted);
 }

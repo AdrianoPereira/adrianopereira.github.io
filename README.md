@@ -83,6 +83,20 @@ está marcado com `draft: true` e só aparece em `npm run dev`.
 A seção Blog da página inicial (com os três posts mais recentes) e o item do menu aparecem
 quando existe ao menos um post publicado. A lista completa fica em `/blog/`.
 
+## Currículo em PDF
+
+O currículo (português e inglês) é montado a partir dos mesmos dados do site, na página
+`src/components/Cv.astro` (visível em `/cv/` e `/en/cv/`). Os PDFs que o site oferece para
+download ficam em `public/cv/` e **não se atualizam sozinhos**: depois de mudar publicações,
+formação, experiência ou disciplinas, rode
+
+```
+npm run cv
+```
+
+e faça o commit dos dois PDFs. O comando compila o site e usa o Chrome (ou Edge/Chromium)
+instalado para gerar os arquivos; se ele não for encontrado, defina `CHROME_PATH`.
+
 ## Adicionando uma publicação
 
 Acrescente um item em `src/data/publications.ts`. Se informar `url` (por exemplo, o DOI),
