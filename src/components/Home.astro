@@ -394,9 +394,16 @@ const talkDate = (iso: string) => {
 
   <Section id="contact" number={num('contact')} label={ui.nav.contact[lang]} title={titles.contact[lang]}>
     <p class="lead">{contactLead[lang]}</p>
-    <p style="margin-top:1.75rem">
-      <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
-    </p>
+    <dl class="emails">
+      <div>
+        <dt>{ui.contact.academic[lang]}</dt>
+        <dd><a class="email" href={`mailto:${profile.email}`}>{profile.email}</a></dd>
+      </div>
+      <div>
+        <dt>{ui.contact.personal[lang]}</dt>
+        <dd><a class="email" href={`mailto:${profile.personalEmail}`}>{profile.personalEmail}</a></dd>
+      </div>
+    </dl>
     <ul class="links">
       {profile.links.map((link) => (
         <li>

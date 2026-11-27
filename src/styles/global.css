@@ -1545,11 +1545,38 @@ button {
 }
 
 /* Contato */
+.emails {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.emails dt {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 0.2rem;
+  font-family: var(--title);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.emails dt::before {
+  content: '';
+  width: 0.4em;
+  height: 0.4em;
+  rotate: 45deg;
+  background: var(--gold);
+}
+
 .email {
   display: inline-block;
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(1.35rem, 0.6rem + 3.4vw, 2.75rem);
+  font-size: clamp(1.2rem, 0.6rem + 2.4vw, 2.1rem);
   letter-spacing: -0.03em;
   line-height: 1.15;
   overflow-wrap: anywhere;

@@ -3,7 +3,8 @@ import type { L10n } from '../i18n';
 export const profile = {
   name: 'Adriano P. Almeida',
   fullName: 'Adriano Pereira Almeida',
-  email: 'adriano.almeida@inpe.br',
+  email: 'adriano.almeida@mackenzie.br', // acadêmico (principal)
+  personalEmail: 'email-removido@example.com',
 
   role: {
     pt: 'Cientista da computação · Professor · Pesquisador',

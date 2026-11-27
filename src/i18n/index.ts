@@ -129,6 +129,8 @@ export const ui = {
 
   contact: {
     email: { pt: 'E-mail', en: 'Email' },
+    academic: { pt: 'Acadêmico', en: 'Academic' },
+    personal: { pt: 'Pessoal', en: 'Personal' },
   },
 
   footer: {
