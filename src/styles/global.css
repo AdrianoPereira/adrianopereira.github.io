@@ -1682,50 +1682,68 @@ button {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
   gap: 1rem;
-  margin-top: 2rem;
 }
 
 .letter {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1.4rem 1.4rem 1.2rem;
-  background: var(--paper-2);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  box-shadow: var(--frame);
-  overflow: hidden;
+  --gem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z' fill='%23b08a2e'/%3E%3C/svg%3E");
+  padding: 1.5rem 1.5rem 1.25rem;
+  /* Mesma moldura da carta de personagem: borda dourada e pedras nos cantos. */
+  background:
+    var(--gem) left 0.3rem top 0.3rem / 0.45rem 0.45rem no-repeat,
+    var(--gem) right 0.3rem top 0.3rem / 0.45rem 0.45rem no-repeat,
+    var(--gem) left 0.3rem bottom 0.3rem / 0.45rem 0.45rem no-repeat,
+    var(--gem) right 0.3rem bottom 0.3rem / 0.45rem 0.45rem no-repeat,
+    linear-gradient(160deg, var(--paper), var(--paper-2) 70%);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px var(--rule);
   transition:
     translate 0.3s var(--ease),
     border-color 0.3s,
     box-shadow 0.3s var(--ease);
 }
 
-/* Aba do envelope, no canto. */
-.letter::after {
-  content: '';
+/* Selo de cera. */
+.seal {
   position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 2.6rem;
-  height: 2.6rem;
-  background: linear-gradient(to bottom left, color-mix(in srgb, var(--gold) 28%, transparent) 50%, transparent 50%);
-  border-top-right-radius: calc(var(--radius) - 5px);
-  pointer-events: none;
-  transition: scale 0.3s var(--ease);
-  transform-origin: top right;
+  top: 0.8rem;
+  right: 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 47% 53% 50% 50% / 52% 47% 53% 48%;
+  background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--hot) 72%, #fff), var(--hot) 62%);
+  box-shadow:
+    inset 0 0 0 3px rgb(0 0 0 / 0.14),
+    0 2px 5px rgb(0 0 0 / 0.3);
+  color: var(--paper);
+  font-family: var(--title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  rotate: -10deg;
+  transition:
+    rotate 0.4s var(--ease),
+    scale 0.4s var(--ease);
 }
 
 .letter:hover {
   translate: 0 -4px;
-  border-color: var(--hot);
   box-shadow:
-    var(--frame),
-    0 1.2rem 2rem -1.4rem rgb(0 0 0 / 0.45);
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px var(--rule),
+    0 1.4rem 2.2rem -1.5rem rgb(0 0 0 / 0.5);
 }
 
-.letter:hover::after {
-  scale: 1.25;
+.letter:hover .seal {
+  rotate: 4deg;
+  scale: 1.1;
 }
 
 .letter-kind {
@@ -1737,7 +1755,7 @@ button {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--muted);
+  color: var(--gold);
 }
 
 .email {
@@ -1808,17 +1826,16 @@ button {
 
 .profiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
   gap: 0.6rem;
 }
 
 .profiles a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.8rem;
   height: 100%;
-  padding: 0.75rem 0.95rem;
+  padding: 0.65rem 0.8rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   text-decoration: none;
@@ -1833,6 +1850,36 @@ button {
   border-color: var(--hot);
   color: var(--ink);
   translate: 0 -2px;
+}
+
+/* Espaço de inventário com o ícone do perfil. */
+.slot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 2px var(--paper),
+    inset 0 0 0 3px var(--rule);
+  transition: border-color 0.2s;
+}
+
+.slot .sigil {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.profiles a:hover .slot {
+  border-color: var(--gold);
+}
+
+.profile-text {
+  flex: 1;
+  min-width: 0;
 }
 
 .profiles strong {
